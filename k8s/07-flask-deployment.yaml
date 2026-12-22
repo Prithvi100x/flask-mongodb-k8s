@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: flask-app, namespace: flask-mongo}
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: flask-app}
+  template:
+    metadata:
+      labels: {app: flask-app}
+    spec:
+      securityContext: {runAsNonRoot: true, runAsUser: 10001}
+      automountServiceAccountToken: false
+      containers:
+        - name: flask-app
+          image: flask-mongo-app:local
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+          ports:
+            - {containerPort: 5000}
+          env:
+            - {name: MONGO_HOST, value: mongo}
+            - name: MONGO_USERNAME
+              valueFrom: {secretKeyRef: {name: mongo-secret, key: app-username}}
+            - name: MONGO_PASSWORD
+              valueFrom: {secretKeyRef: {name: mongo-secret, key: app-password}}
+          resources:
+            requests: {cpu: 200m, memory: 250M}
+            limits: {cpu: 500m, memory: 500M}
+          readinessProbe:
+            httpGet: {path: /readyz, port: 5000}
+            periodSeconds: 10
+            timeoutSeconds: 5
+          livenessProbe:
+            httpGet: {path: /healthz, port: 5000}
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 5

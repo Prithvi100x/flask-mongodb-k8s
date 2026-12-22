@@ -1,0 +1,32 @@
+Offline checks only. No image build or live cluster is required for this suite.
+Python 3.15.2
+Client Version: v1.36.1
+Kustomize Version: v5.8.1
+python3 -m unittest discover -s tests -v
+test_access_and_secrets (test_offline.Configuration.test_access_and_secrets) ... ok
+test_render_local_image (test_offline.Configuration.test_render_local_image) ... ok
+test_requests_limits (test_offline.Configuration.test_requests_limits) ... ok
+test_resources_and_namespace (test_offline.Configuration.test_resources_and_namespace) ... ok
+test_scaling (test_offline.Configuration.test_scaling) ... ok
+test_services (test_offline.Configuration.test_services) ... ok
+test_shell_syntax (test_offline.Configuration.test_shell_syntax) ... ok
+test_storage (test_offline.Configuration.test_storage) ... ok
+test_authenticated_uri (test_offline.Documents.test_authenticated_uri) ... ok
+test_bad_payloads_do_not_write (test_offline.Documents.test_bad_payloads_do_not_write) ... ok
+test_local_override (test_offline.Documents.test_local_override) ... ok
+test_missing_credentials (test_offline.Documents.test_missing_credentials) ... ok
+test_read_excludes_id (test_offline.Documents.test_read_excludes_id) ... ok
+test_write_receipt (test_offline.Documents.test_write_receipt) ... ok
+test_missing_cpu_is_unknown (test_offline.Measurement.test_missing_cpu_is_unknown) ... ok
+test_missing_results_rejected (test_offline.Measurement.test_missing_results_rejected) ... ok
+test_replica_cap (test_offline.Measurement.test_replica_cap) ... ok
+test_report_in_mixed_log (test_offline.Measurement.test_report_in_mixed_log) ... ok
+test_short_run_rejected (test_offline.Measurement.test_short_run_rejected) ... ok
+test_simulated_no_scale_out (test_offline.Measurement.test_simulated_no_scale_out) ... ok
+test_simulated_scale_cycle (test_offline.Measurement.test_simulated_scale_cycle) ... ok
+test_simulated_traffic_errors (test_offline.Measurement.test_simulated_traffic_errors) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.248s
+
+OK

@@ -1,0 +1,9 @@
+# Headless and without external exposure: reachable only inside the cluster.
+apiVersion: v1
+kind: Service
+metadata: {name: mongo, namespace: flask-mongo}
+spec:
+  clusterIP: None
+  selector: {app: mongo}
+  ports:
+    - {port: 27017, targetPort: 27017}

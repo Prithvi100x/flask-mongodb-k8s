@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: {name: mongo, namespace: flask-mongo}
+spec:
+  serviceName: mongo
+  replicas: 1
+  selector:
+    matchLabels: {app: mongo}
+  template:
+    metadata:
+      labels: {app: mongo}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: mongo
+          image: mongo:7.0
+          args: ["--wiredTigerCacheSizeGB", "0.25"]
+          ports:
+            - {containerPort: 27017}
+          env:
+            - name: MONGO_INITDB_ROOT_USERNAME
+              valueFrom: {secretKeyRef: {name: mongo-secret, key: root-username}}
+            - name: MONGO_INITDB_ROOT_PASSWORD
+              valueFrom: {secretKeyRef: {name: mongo-secret, key: root-password}}
+            - name: MONGO_APP_USERNAME
+              valueFrom: {secretKeyRef: {name: mongo-secret, key: app-username}}
+            - name: MONGO_APP_PASSWORD
+              valueFrom: {secretKeyRef: {name: mongo-secret, key: app-password}}
+          volumeMounts:
+            - {name: data, mountPath: /data/db}
+            - {name: init, mountPath: /docker-entrypoint-initdb.d, readOnly: true}
+          resources:
+            requests: {cpu: 200m, memory: 250M}
+            limits: {cpu: 500m, memory: 500M}
+          startupProbe:
+            tcpSocket: {port: 27017}
+            periodSeconds: 5
+            failureThreshold: 60
+          readinessProbe:
+            tcpSocket: {port: 27017}
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket: {port: 27017}
+            periodSeconds: 20
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: mongo-pvc}
+        - name: init
+          configMap: {name: mongo-init}

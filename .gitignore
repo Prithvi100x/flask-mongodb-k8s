@@ -1,0 +1,12 @@
+.env
+.venv/
+.tools/
+__pycache__/
+*.pyc
+.DS_Store
+*.zip
+docs/results/*.log
+docs/results/forward.txt
+.env.*
+!.env.example
+k8s/01-secret.yaml

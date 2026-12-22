@@ -1,0 +1,22 @@
+NAME                           READY   STATUS    RESTARTS   AGE     IP           NODE               NOMINATED NODE   READINESS GATES
+pod/flask-app-94f46b86-nt6t7   1/1     Running   0          1s      10.244.0.6   flask-assignment   <none>           <none>
+pod/flask-app-94f46b86-sd5z5   1/1     Running   0          1s      10.244.0.5   flask-assignment   <none>           <none>
+pod/mongo-0                    1/1     Running   0          3m47s   10.244.0.4   flask-assignment   <none>           <none>
+
+NAME                    TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE     SELECTOR
+service/flask-service   NodePort    10.101.150.222   <none>        5000:30230/TCP   1s      app=flask-app
+service/mongo           ClusterIP   None             <none>        27017/TCP        3m47s   app=mongo
+
+NAME                              STATUS   VOLUME     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE     VOLUMEMODE
+persistentvolumeclaim/mongo-pvc   Bound    mongo-pv   1Gi        RWO            manual         <unset>                 3m47s   Filesystem
+
+NAME                        READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                             SELECTOR
+deployment.apps/flask-app   2/2     2            2           1s    flask-app    flask-mongo-app:local-1797922777   app=flask-app
+
+NAME                     READY   AGE     CONTAINERS   IMAGES
+statefulset.apps/mongo   1/1     3m47s   mongo        mongo:7.0
+
+NAME                                            REFERENCE              TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/flask-app   Deployment/flask-app   cpu: <unknown>/70%   2         5         0          1s
+NAME       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                   STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+mongo-pv   1Gi        RWO            Retain           Bound    flask-mongo/mongo-pvc   manual         <unset>                          3m47s
