@@ -9,7 +9,7 @@ def package(destination, live=True):
     names = ["README.md", "Run.command", ".gitignore", ".gitattributes", "docs/results/offline.txt"]
     for pattern in ("app/*.py", "app/Dockerfile", "app/.dockerignore", "app/requirements.txt",
                     "scripts/*.py", "scripts/*.sh", "tests/*.py", "k8s/*.yaml", "k8s/*.yaml.in",
-                    "k8s/test/*.yaml"):
+                    "k8s/test/*.yaml", "docs/screenshots/*.png"):
         names.extend(sorted(p.relative_to(ROOT).as_posix() for p in ROOT.glob(pattern)))
     if live:
         report = ROOT / "docs/results/live.md"

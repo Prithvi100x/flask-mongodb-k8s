@@ -2,7 +2,7 @@
 
 A Flask API stores JSON documents in MongoDB on a single-node Minikube cluster. Kubernetes scales the API from **2 to 5 replicas** as traffic changes. A persistent volume keeps the data when the MongoDB pod is replaced.
 
-[Quick start](#quick-start) · [Architecture](#architecture) · [API](#api) · [Test results](#test-results) · [Docker Hub](#docker-hub) · [Troubleshooting](#troubleshooting-and-shutdown)
+[Quick start](#quick-start) · [Architecture](#architecture) · [API](#api) · [Autoscaling results](#autoscaling-results) · [Test results](#test-results) · [Docker Hub](#docker-hub) · [Troubleshooting](#troubleshooting-and-shutdown)
 
 ## Quick start
 
@@ -93,9 +93,38 @@ curl -i http://127.0.0.1:8080/data
 
 For direct NodePort access, use `minikube -p flask-assignment service flask-service -n flask-mongo --url`. With Docker Desktop on macOS, keep that process open while using its URL. The loopback port-forward above avoids relying on node IP routing.
 
-## Test results
+## Autoscaling results
 
-On 22 December 2026, using Minikube 1.38.1 with Kubernetes 1.35.1 (ARM64), Flask scaled from **two to five ready pods** and returned to **two** after traffic stopped. The [live report](docs/results/live.md) records the HTTP and database checks.
+**Flask scaled from 2 to 5 ready pods, then returned to 2.** On 22 December 2026, 50 Fortio clients sent requests to `GET /` for five minutes on Minikube 1.38.1 with Kubernetes 1.35.1 (ARM64). Database reads and writes were tested separately.
+
+| Requests | HTTP 200 | Average throughput | p99 latency | Peak CPU |
+| ---: | ---: | ---: | ---: | ---: |
+| 2,764,593 | 100% | 9,214.7 req/s | 76.56 ms | 240% of request |
+
+### CPU and replica counts
+
+![Autoscaling report showing CPU crossing the 70% target and peaking at 240%, with ready Flask replicas rising from two to five and returning to two.](docs/screenshots/autoscaling.png)
+
+The shaded interval marks traffic from 07:06:18 to 07:11:18 UTC. The blue line tracks the desired replica count. Green dots show how many pods were ready at each of the [48 recorded samples](docs/results/hpa.csv). The [Horizontal Pod Autoscaler](k8s/09-flask-hpa.yaml) targets 70% of each pod’s 200m CPU request, so 240% represents about 480m per pod.
+
+| Time (UTC) | Observation | CPU | Desired | Ready |
+| --- | --- | ---: | ---: | ---: |
+| 07:06:07 | Before traffic | 1% | 2 | 2 |
+| 07:07:08 | First scale-up observed | 156% | 4 | 2 |
+| 07:07:23 | All five pods ready | 156% | 5 | 5 |
+| 07:08:08 | First sample at peak CPU | 240% | 5 | 5 |
+| 07:13:12 | CPU back at baseline | 1% | 5 | 5 |
+| 07:18:01 | Scale-down complete | 1% | 2 | 2 |
+
+### Kubernetes scaling events
+
+![Kubernetes report with three SuccessfulRescale events requesting four, five and two replicas, followed by two running Flask pods with zero restarts.](docs/screenshots/kubectl.png)
+
+This report shows `kubectl` output captured after the run. The [controller events](docs/results/hpa-events.txt) record each change to the desired count. The runner first detected load completion at 07:11:26 UTC and observed two ready pods again **6 min 35 s later**. That interval includes metric collection, scale-down stabilization and polling.
+
+[Fortio output](docs/results/fortio.txt) · [Load generator timing](docs/results/load-events.txt) · [Live test report](docs/results/live.md)
+
+## Test results
 
 | Check | Observed result |
 | --- | --- |
@@ -103,12 +132,8 @@ On 22 December 2026, using Minikube 1.38.1 with Kubernetes 1.35.1 (ARM64), Flask
 | HTTP and validation | GET / returned 200. POST /data returned 400 for an array and 201 for a valid object. GET /data returned the inserted object. |
 | Authentication and DNS | An anonymous database read failed with MongoDB code 13. The name `mongo` resolved to the ready database pod's IP. |
 | Persistence | The same unique document was readable after the StatefulSet created a replacement pod with a different UID. |
-| Five minutes of traffic | Fortio sent **2,764,593 requests** with 50 clients, averaging **9,214.7 requests/s**. The 99th percentile latency was **76.56 ms**. All responses were HTTP 200. |
-| Autoscaling | CPU rose from 1% to a sampled peak of 240% of the 200m request. The HPA increased the desired replica count from two to four, then five. Two pods were ready again 6 min 35 s after the runner first observed load completion. |
 
-The load test exercised the Flask welcome route. Database writes, reads, authentication and recovery were checked separately. The throughput figures apply to this local cluster.
-
-**Reading the logs.** The [initial resource snapshot](docs/results/resources.txt) shows unknown CPU while the metrics server gathered its first samples. The runner waited for a valid baseline. The [timeline](docs/results/hpa.csv), [scaling events](docs/results/hpa-events.txt) and [Fortio output](docs/results/fortio.txt) show the subsequent measurements.
+The [initial resource snapshot](docs/results/resources.txt) shows unknown CPU while the metrics server gathered its first samples. The runner waited for a valid reading before generating traffic.
 
 ### Reproduce the tests
 
