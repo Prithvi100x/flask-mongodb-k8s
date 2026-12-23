@@ -1,26 +1,19 @@
-+ date -u
-Wed Dec 23 10:28:15 UTC 2026
-+ kubectl config current-context
-flask-assignment
-+ kubectl -n flask-mongo get deployments -o wide
+Every 3.0s: kubectl get deploy -o wide; kubectl get hpa,po,pvc; kubectl top pods                             runnervmdxvd2: Wed Dec 23 10:49:24 2026
+
 NAME        READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                    SELECTOR
 flask-app   2/2     2            2           14m   flask-app    prithvi100x/flask-mongo-app:git-e7b3238   app=flask-app
-+ kubectl -n flask-mongo get hpa
-NAME        REFERENCE              TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
-flask-app   Deployment/flask-app   cpu: 1%/70%   2         5         2          14m
-+ kubectl -n flask-mongo get pods
-NAME                         READY   STATUS    RESTARTS   AGE
-flask-app-69f9cd8479-7nmsw   1/1     Running   0          10m
-flask-app-69f9cd8479-l8cth   1/1     Running   0          14m
-mongo-0                      1/1     Running   0          11m
-+ kubectl -n flask-mongo top pods -l app=flask-app
+NAME                                            REFERENCE              TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/flask-app   Deployment/flask-app   cpu: 1%/70%   2         5         2          14m
+
+NAME                             READY   STATUS      RESTARTS   AGE
+pod/flask-app-69f9cd8479-664s9   1/1     Running     0          9m56s
+pod/flask-app-69f9cd8479-tbfxg   1/1     Running     0          14m
+pod/flask-load-2tskb             0/1     Completed   0          11m
+pod/mongo-0                      1/1     Running     0          11m
+
+NAME                              STATUS   VOLUME     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/mongo-pvc   Bound    mongo-pv   1Gi        RWO            manual         <unset>                 14m
 NAME                         CPU(cores)   MEMORY(bytes)
-flask-app-69f9cd8479-7nmsw   2m           76Mi
-flask-app-69f9cd8479-l8cth   2m           76Mi
-+ set +x
-+ kubectl -n flask-mongo describe hpa flask-app
-+ grep SuccessfulRescale
-  Normal   SuccessfulRescale             11m                horizontal-pod-autoscaler  New size: 3; reason: cpu resource utilization (percentage of request) above target
-  Normal   SuccessfulRescale             10m                horizontal-pod-autoscaler  New size: 5; reason: cpu resource utilization (percentage of request) above target
-  Normal   SuccessfulRescale             22s                horizontal-pod-autoscaler  New size: 2; reason: All metrics below target
-+ set +x
+flask-app-69f9cd8479-664s9   2m           76Mi
+flask-app-69f9cd8479-tbfxg   2m           76Mi
+mongo-0                      6m           181Mi

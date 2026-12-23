@@ -12,7 +12,7 @@ SOURCE = (
     "scripts/*.py", "scripts/*.sh", "tests/*.py",
     "k8s/00-namespace.yaml", "k8s/0[2-9]-*.yaml", "k8s/test/load.yaml",
     "k8s/01-secret.yaml.in", "docs/screenshots/*.png", "docs/results/offline.txt",
-    "docs/results/terminal-*.txt",
+    "docs/screenshots/minikube.mp4", "docs/screenshots/SHA256SUMS", "docs/results/terminal-*.txt",
     "docs/results/routes.txt", "docs/results/registry.txt", "docs/results/after.txt",
 )
 

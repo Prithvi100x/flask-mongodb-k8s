@@ -1,24 +1,18 @@
-+ date -u
-Wed Dec 23 10:16:13 UTC 2026
-+ kubectl config current-context
-flask-assignment
-+ kubectl -n flask-mongo get deployments -o wide
-NAME        READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS   IMAGES                                    SELECTOR
-flask-app   2/2     2            2           2m5s   flask-app    prithvi100x/flask-mongo-app:git-e7b3238   app=flask-app
-+ kubectl -n flask-mongo get hpa
-NAME        REFERENCE              TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
-flask-app   Deployment/flask-app   cpu: 1%/70%   2         5         2          2m5s
-+ kubectl -n flask-mongo get pods
-NAME                         READY   STATUS    RESTARTS   AGE
-flask-app-69f9cd8479-l8cth   1/1     Running   0          2m5s
-flask-app-69f9cd8479-r6hzh   1/1     Running   0          2m5s
-mongo-0                      1/1     Running   0          2m26s
-+ kubectl -n flask-mongo top pods -l app=flask-app
+Every 3.0s: kubectl get deploy -o wide; kubectl get hpa,po,pvc; kubectl top pods                             runnervmdxvd2: Wed Dec 23 10:37:23 2026
+
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES                                    SELECTOR
+flask-app   2/2     2            2           2m10s   flask-app    prithvi100x/flask-mongo-app:git-e7b3238   app=flask-app
+NAME                                            REFERENCE              TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/flask-app   Deployment/flask-app   cpu: 1%/70%   2         5         2          2m10s
+
+NAME                             READY   STATUS    RESTARTS   AGE
+pod/flask-app-69f9cd8479-5swvk   1/1     Running   0          2m10s
+pod/flask-app-69f9cd8479-tbfxg   1/1     Running   0          2m10s
+pod/mongo-0                      1/1     Running   0          2m31s
+
+NAME                              STATUS   VOLUME     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/mongo-pvc   Bound    mongo-pv   1Gi        RWO            manual         <unset>                 2m34s
 NAME                         CPU(cores)   MEMORY(bytes)
-flask-app-69f9cd8479-l8cth   2m           73Mi
-flask-app-69f9cd8479-r6hzh   2m           73Mi
-+ set +x
-+ kubectl -n flask-mongo get pvc
-NAME        STATUS   VOLUME     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
-mongo-pvc   Bound    mongo-pv   1Gi        RWO            manual         <unset>                 2m29s
-+ set +x
+flask-app-69f9cd8479-5swvk   2m           72Mi
+flask-app-69f9cd8479-tbfxg   2m           72Mi
+mongo-0                      5m           180Mi

@@ -2,7 +2,7 @@
 
 The API stores JSON documents in MongoDB. Flask starts with two pods. Kubernetes can add three more when CPU demand rises. MongoDB keeps its data on a separate volume.
 
-[Docker Hub](https://hub.docker.com/r/prithvi100x/flask-mongo-app/tags) · [Image build](https://github.com/Prithvi100x/flask-mongodb-k8s/actions/runs/51303688686) · [Minikube run](https://github.com/Prithvi100x/flask-mongodb-k8s/actions/runs/51306469095) · [Terminal screenshots](#autoscaling-results)
+[Docker Hub](https://hub.docker.com/r/prithvi100x/flask-mongo-app/tags) · [Image build](https://github.com/Prithvi100x/flask-mongodb-k8s/actions/runs/51303688686) · [Minikube run](https://github.com/Prithvi100x/flask-mongodb-k8s/actions/runs/51310523582) · [Terminal screenshots](#autoscaling-results)
 
 ## Run the submitted image
 
@@ -37,33 +37,43 @@ The API rejects malformed JSON and arrays with 400, duplicate keys with 409 and 
 
 ## Autoscaling results
 
-On 23 December 2026, Flask scaled from **2 to 5 ready pods and back to 2** on Minikube 1.38.1 with Kubernetes 1.35.1 (Linux AMD64). The HPA first requested three pods, then five. The [deployed image ID](docs/results/live.md) matches the [Docker Hub digest](docs/results/registry.txt).
+[Download the continuous terminal recording](https://raw.githubusercontent.com/Prithvi100x/flask-mongodb-k8s/main/docs/screenshots/minikube.mp4) (MP4, 13 min 49 s) · [GitHub Actions job](https://github.com/Prithvi100x/flask-mongodb-k8s/actions/runs/51310523582/job/158508211355) · [Checksums](docs/screenshots/SHA256SUMS)
 
-Fortio sent **2,019,597 requests** to `GET /` in five minutes. All returned HTTP 200. Throughput averaged 6,730.6 requests/s and p99 latency was 79.11 ms. These figures apply to the welcome route on this runner. The database checks ran separately.
+On 23 December 2026, the Flask deployment went from **2 ready pods to 5 and back to 2**. The [HPA events](docs/results/hpa-events.txt) show the intermediate step to four replicas. The test ran on a GitHub-hosted Linux AMD64 runner using Minikube 1.38.1 and Kubernetes 1.35.1. The [running image ID](docs/results/live.md) matches the [Docker Hub digest](docs/results/registry.txt).
 
-| Terminal capture (UTC) | Ready Flask pods | CPU as % of request | Target |
-| --- | ---: | ---: | ---: |
-| 10:16:13 · before traffic | 2 | 1% | 70% |
-| 10:19:04 · under load | 5 | 238% | 70% |
-| 10:28:15 · after recovery | 2 | 1% | 70% |
+Fortio sent **1,387,760 requests** to `GET /` in five minutes. All returned HTTP 200. Throughput averaged 4,624.9 requests/s and p99 latency was 84.81 ms. This measures the welcome route. The database tests ran separately.
 
-The highest sampled CPU was **240%** at 10:19:10 UTC, six seconds after the middle screenshot. The test first observed traffic completion at 10:21:42 UTC and confirmed recovery **6 min 33 s** later. The delay includes metric collection, HPA stabilization and polling.
+| Video position | Terminal time (UTC) | Ready Flask pods | CPU vs. 70% target |
+| --- | --- | ---: | ---: |
+| 01:41 | 10:37:23 · before traffic | 2 | 1% |
+| 04:34 | 10:40:16 · under load | 5 | 234% |
+| 13:41 | 10:49:24 · after recovery | 2 | 1% |
+
+The [CPU samples](docs/results/hpa.csv) peaked at **248%** at 10:39:19 UTC. The verifier first saw Fortio finish at 10:42:52 UTC and confirmed two ready pods at 10:49:26 UTC, **6 min 34 s** later. The terminal refreshes every three seconds, independently of the verifier.
 
 ### Before load
 
-![Two ready Flask pods at 1% CPU in xterm](docs/screenshots/before.png)
+![Two ready Flask pods, CPU at 1% and a bound MongoDB claim](docs/screenshots/before.png)
 
 ### During load
 
-![Five ready Flask pods and the running Fortio pod in xterm](docs/screenshots/during.png)
+![Five ready Flask pods and the running Fortio pod with CPU at 234% of the request](docs/screenshots/during.png)
 
 ### After load
 
-![Two remaining Flask pods and the HPA events requesting three, five, then two pods in xterm](docs/screenshots/after.png)
+![Two ready Flask pods, the completed Fortio pod and CPU back at 1%](docs/screenshots/after.png)
 
-The [capture script](.github/terminal.sh) runs `kubectl` in xterm on a GitHub-hosted Linux runner. Each screenshot shows that terminal on its own virtual display. The terminal text is also available for [before](docs/results/terminal-before.txt), [during](docs/results/terminal-during.txt) and [after](docs/results/terminal-after.txt) load. CPU samples from `kubectl top` and the HPA can differ because they refresh independently.
+### Verify the captures
 
-[CPU samples](docs/results/hpa.csv) · [HPA events](docs/results/hpa-events.txt) · [Fortio output](docs/results/fortio.txt) · [Load pod](docs/results/load-events.txt) · [Final state](docs/results/after.txt)
+The [workflow](.github/workflows/minikube.yml) opens one Xfce Terminal on a virtual display. The [capture script](.github/live.sh) records it at one frame per second while `watch` refreshes the deployment, HPA, pods, PVC and CPU readings. The PNGs are direct screenshots from that session. The matching terminal text is available for [before](docs/results/terminal-before.txt), [during](docs/results/terminal-during.txt) and [after](docs/results/terminal-after.txt) load.
+
+To verify the files, compare their SHA-256 values with the ones printed in the GitHub Actions job under **Test storage, authentication and scaling in a fresh cluster**.
+
+```bash
+(cd docs/screenshots && shasum -a 256 -c SHA256SUMS)
+```
+
+[Fortio output](docs/results/fortio.txt) · [Load pod](docs/results/load-events.txt) · [Final state](docs/results/after.txt)
 
 ## Reproduce the checks
 

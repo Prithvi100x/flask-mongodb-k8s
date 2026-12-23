@@ -1,9 +1,9 @@
-Name:             flask-load-z65x7
+Name:             flask-load-2tskb
 Namespace:        flask-mongo
 Priority:         0
 Service Account:  default
 Node:             flask-assignment/192.168.49.2
-Start Time:       Wed, 23 Dec 2026 10:16:37 +0000
+Start Time:       Wed, 23 Dec 2026 10:37:47 +0000
 Labels:           <none>
 Annotations:      <none>
 Status:           Succeeded
@@ -12,7 +12,7 @@ IPs:
   IP:  10.244.0.8
 Containers:
   fortio:
-    Container ID:  docker://f091e9d14457323691fd583a4434640982b258fd2056032cf4c99932da2a9386
+    Container ID:  docker://498623526a4906d32a49ed2c79c5911a7cdfbdf21fce1e2d4f15176ab693aa58
     Image:         fortio/fortio:1.75.1
     Image ID:      docker-pullable://fortio/fortio@sha256:c26276816981710a38449d447d085737b7531d4aa0f8dd8aeffd4e709643370a
     Port:          <none>
@@ -35,8 +35,8 @@ Containers:
     State:          Terminated
       Reason:       Completed
       Exit Code:    0
-      Started:      Wed, 23 Dec 2026 10:16:39 +0000
-      Finished:     Wed, 23 Dec 2026 10:21:39 +0000
+      Started:      Wed, 23 Dec 2026 10:37:48 +0000
+      Finished:     Wed, 23 Dec 2026 10:42:48 +0000
     Ready:          False
     Restart Count:  0
     Limits:
@@ -62,8 +62,8 @@ Tolerations:                  node.kubernetes.io/not-ready:NoExecute op=Exists f
 Events:
   Type    Reason     Age   From               Message
   ----    ------     ----  ----               -------
-  Normal  Scheduled  11m   default-scheduler  Successfully assigned flask-mongo/flask-load-z65x7 to flask-assignment
+  Normal  Scheduled  11m   default-scheduler  Successfully assigned flask-mongo/flask-load-2tskb to flask-assignment
   Normal  Pulling    11m   kubelet            spec.containers{fortio}: Pulling image "fortio/fortio:1.75.1"
-  Normal  Pulled     11m   kubelet            spec.containers{fortio}: Successfully pulled image "fortio/fortio:1.75.1" in 1.513s (1.513s including waiting). Image size: 19325112 bytes.
+  Normal  Pulled     11m   kubelet            spec.containers{fortio}: Successfully pulled image "fortio/fortio:1.75.1" in 730ms (730ms including waiting). Image size: 19325112 bytes.
   Normal  Created    11m   kubelet            spec.containers{fortio}: Container created
   Normal  Started    11m   kubelet            spec.containers{fortio}: Container started
