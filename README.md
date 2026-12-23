@@ -2,7 +2,7 @@
 
 The API stores JSON documents in MongoDB. Flask starts with two pods. Kubernetes can add three more when CPU demand rises. MongoDB keeps its data on a separate volume.
 
-[Docker Hub](https://hub.docker.com/r/prithvi100x/flask-mongo-app/tags) · [Image build](https://github.com/Prithvi100x/flask-mongodb-k8s/actions/runs/51303688686) · [Minikube run](https://github.com/Prithvi100x/flask-mongodb-k8s/actions/runs/51310523582) · [Terminal screenshots](#autoscaling-results)
+[Docker Hub](https://hub.docker.com/r/prithvi100x/flask-mongo-app/tags) · [Image build](https://github.com/Prithvi100x/flask-mongodb-k8s/actions/runs/51303688686) · [Minikube run](https://github.com/Prithvi100x/flask-mongodb-k8s/actions/runs/51310523582) · [Terminal screenshots](#macos-terminal) · [Autoscaling graph](#autoscaling-graph)
 
 ## Run the submitted image
 
@@ -67,6 +67,14 @@ The [Fortio pod](docs/macos/load-events.txt) ran 50 clients against `GET /` for 
 ![Mac Terminal showing rescaling to four, five and two replicas, two ready Flask pods and the completed Fortio pod](docs/macos/after.png)
 
 The [original samples](docs/macos/hpa.csv) end at 17:01:24 IST. A [separate check of the same cluster](docs/macos/recovery.txt) resumed at 17:02:14. Its columns are UTC time, CPU percentage, desired replicas and ready replicas.
+
+### Autoscaling graph
+
+In the **22 December 2026** Minikube run, the number of ready Flask pods rose from **2 to 5** under load and returned to **2** after traffic stopped. CPU usage peaked at 240% of the request. The shaded area marks the five minutes when 50 Fortio clients sent requests to `GET /`.
+
+![Flask autoscaling on 22 December. The HPA requested four pods and then five. Five pods stayed ready after CPU dropped below the 70% target, then the deployment returned to two.](docs/screenshots/autoscaling.png)
+
+The blue line shows how many pods the HPA requested. The green dots show how many were ready at each of the [48 recorded samples](docs/results/hpa-2026-12-22.csv).
 
 ### Docker Hub image
 

@@ -13,7 +13,7 @@ SOURCE = (
     "k8s/00-namespace.yaml", "k8s/0[2-9]-*.yaml", "k8s/test/load.yaml",
     "k8s/01-secret.yaml.in", "docs/screenshots/*.png", "docs/results/offline.txt",
     "docs/screenshots/minikube.mp4", "docs/screenshots/SHA256SUMS", "docs/results/terminal-*.txt",
-    "docs/screenshots/docker-hub.webp",
+    "docs/screenshots/docker-hub.webp", "docs/results/hpa-2026-12-22.csv",
     "docs/macos/before.webp", "docs/macos/during.png", "docs/macos/after.png",
     "docs/macos/before.txt", "docs/macos/during.txt", "docs/macos/after.txt",
     "docs/macos/hpa.csv", "docs/macos/recovery.txt",
