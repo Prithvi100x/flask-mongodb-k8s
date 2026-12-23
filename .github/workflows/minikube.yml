@@ -10,7 +10,7 @@ jobs:
     env:
       IMAGE: prithvi100x/flask-mongo-app:git-e7b3238
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Install Minikube and the terminal capture tools
@@ -31,12 +31,12 @@ jobs:
           bash scripts/deploy.sh
           kubectl --context flask-assignment version
       - name: Test storage, authentication and scaling in a fresh cluster
-        run: xvfb-run -a -s "-screen 0 1360x720x24" bash .github/live.sh
+        run: xvfb-run -a -s "-screen 0 1360x780x24" bash .github/live.sh
       - if: failure()
         run: |
           kubectl --context flask-assignment -n flask-mongo get pods,deploy,svc,hpa,pvc
           kubectl --context flask-assignment -n flask-mongo get events --sort-by=.metadata.creationTimestamp | tail -35
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: minikube-results

@@ -143,6 +143,12 @@ class Measurement(unittest.TestCase):
         log = '{"level":"info"}\n' + json.dumps(self.fixture, indent=2) + "\nend"
         self.assertEqual(verify.parse_fortio(log), (900, 2, 3.0, 25.0))
 
+    def test_fortio_receipt_inside_json(self):
+        report = json.dumps(self.fixture, indent=2)
+        receipt = "Successfully wrote 7725 bytes of Json data to stdout\n"
+        mixed = report.replace('  "RetCodes"', receipt + '  "RetCodes"')
+        self.assertEqual(verify.parse_fortio(mixed), (900, 2, 3.0, 25.0))
+
     def test_missing_results_rejected(self):
         with self.assertRaises(RuntimeError):
             verify.parse_fortio("connection failed")

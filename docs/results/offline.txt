@@ -12,6 +12,7 @@ test_local_override (test_offline.Documents.test_local_override) ... ok
 test_missing_credentials (test_offline.Documents.test_missing_credentials) ... ok
 test_read_excludes_id (test_offline.Documents.test_read_excludes_id) ... ok
 test_write_receipt (test_offline.Documents.test_write_receipt) ... ok
+test_fortio_receipt_inside_json (test_offline.Measurement.test_fortio_receipt_inside_json) ... ok
 test_missing_cpu_is_unknown (test_offline.Measurement.test_missing_cpu_is_unknown) ... ok
 test_missing_results_rejected (test_offline.Measurement.test_missing_results_rejected) ... ok
 test_partial_scale_out_is_reported (test_offline.Measurement.test_partial_scale_out_is_reported) ... ok
@@ -24,6 +25,6 @@ test_simulated_scale_cycle (test_offline.Measurement.test_simulated_scale_cycle)
 test_simulated_traffic_errors (test_offline.Measurement.test_simulated_traffic_errors) ... ok
 
 ----------------------------------------------------------------------
-Ran 24 tests in 0.333s
+Ran 25 tests in 0.415s
 
 OK

@@ -130,7 +130,8 @@ with MongoClient("mongodb://mongo:27017/", timeoutMS=5000) as db:
 
 
 def parse_fortio(log):
-    # Docker merges stdout and stderr, so skip non-report log lines.
+    # kubectl logs can interleave Fortio's stderr receipt with the JSON on stdout.
+    log = re.sub(r"Successfully wrote \d+ bytes of Json data to stdout\r?\n", "", log)
     for match in re.finditer(r"\{", log):
         try:
             result, _ = json.JSONDecoder().raw_decode(log[match.start():])
@@ -203,12 +204,12 @@ def load_test():
                     stopped = now
                     logs = kubectl("logs", load)
                     (OUT / "fortio.txt").write_text(logs)
+                if desired == ready == 2 and cpu is not None and settled():
                     total, errors, qps, p99 = parse_fortio(logs)
                     record(f"Five minutes, 50 clients. {total} calls, {qps:.1f} requests/s, "
                            f"p99 {p99:.2f} ms, {errors} non-200 responses or transport errors.")
                     record(f"Peak CPU {peak_cpu}% of requests. Peak ready Flask replicas {peak_ready}.")
                     check(peak_ready == 5 and peak_cpu > 70, "Full scale-out to five ready pods was not observed")
-                if desired == ready == 2 and cpu is not None and settled():
                     record(f"Two replicas ready again {round(now - stopped)} s after observing load completion.")
                     check(errors == 0, "Load test included failed calls. Review fortio.txt.")
                     return
