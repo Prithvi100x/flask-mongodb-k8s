@@ -1,0 +1,7 @@
+Wed Dec 23 11:26:54 UTC 2026
+POD                          READY   IMAGE                                     IMAGEID
+flask-app-69f9cd8479-928x5   true    prithvi100x/flask-mongo-app:git-e7b3238   docker-pullable://prithvi100x/flask-mongo-app@sha256:02216f2930b0bd6a705b76327f44e7f6f27e0192cb106ea59d6890943a583a15
+flask-app-69f9cd8479-gf5z5   true    prithvi100x/flask-mongo-app:git-e7b3238   docker-pullable://prithvi100x/flask-mongo-app@sha256:02216f2930b0bd6a705b76327f44e7f6f27e0192cb106ea59d6890943a583a15
+flask-app-69f9cd8479-j6czr   true    prithvi100x/flask-mongo-app:git-e7b3238   docker-pullable://prithvi100x/flask-mongo-app@sha256:02216f2930b0bd6a705b76327f44e7f6f27e0192cb106ea59d6890943a583a15
+flask-app-69f9cd8479-jhpvx   true    prithvi100x/flask-mongo-app:git-e7b3238   docker-pullable://prithvi100x/flask-mongo-app@sha256:02216f2930b0bd6a705b76327f44e7f6f27e0192cb106ea59d6890943a583a15
+flask-app-69f9cd8479-rcbft   true    prithvi100x/flask-mongo-app:git-e7b3238   docker-pullable://prithvi100x/flask-mongo-app@sha256:02216f2930b0bd6a705b76327f44e7f6f27e0192cb106ea59d6890943a583a15

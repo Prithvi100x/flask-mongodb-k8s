@@ -1,0 +1,68 @@
+Name:             flask-load-5t9lm
+Namespace:        flask-mongo
+Priority:         0
+Service Account:  default
+Node:             flask-assignment/192.168.49.2
+Start Time:       Wed, 23 Dec 2026 16:54:29 +0530
+Labels:           <none>
+Annotations:      <none>
+Status:           Succeeded
+IP:               10.244.0.19
+IPs:
+  IP:  10.244.0.19
+Containers:
+  fortio:
+    Container ID:  docker://a2a9d54465bc29fda3872961a5aff6e3522f3ab0b6209e1a1c1a7563a5031397
+    Image:         fortio/fortio:1.75.1
+    Image ID:      docker-pullable://fortio/fortio@sha256:c26276816981710a38449d447d085737b7531d4aa0f8dd8aeffd4e709643370a
+    Port:          <none>
+    Host Port:     <none>
+    Args:
+      load
+      -json
+      -
+      -qps
+      0
+      -c
+      50
+      -t
+      5m
+      -connection-reuse
+      100:200
+      -p
+      50,90,99
+      http://flask-service:5000/
+    State:          Terminated
+      Reason:       Completed
+      Exit Code:    0
+      Started:      Wed, 23 Dec 2026 16:54:29 +0530
+      Finished:     Wed, 23 Dec 2026 16:59:29 +0530
+    Ready:          False
+    Restart Count:  0
+    Limits:
+      cpu:     1
+      memory:  256Mi
+    Requests:
+      cpu:        100m
+      memory:     64Mi
+    Environment:  <none>
+    Mounts:       <none>
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   False
+  Initialized                 True
+  Ready                       False
+  ContainersReady             False
+  PodScheduled                True
+Volumes:                      <none>
+QoS Class:                    Burstable
+Node-Selectors:               <none>
+Tolerations:                  node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                              node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age    From               Message
+  ----    ------     ----   ----               -------
+  Normal  Scheduled  8m54s  default-scheduler  Successfully assigned flask-mongo/flask-load-5t9lm to flask-assignment
+  Normal  Pulled     8m55s  kubelet            spec.containers{fortio}: Container image "fortio/fortio:1.75.1" already present on machine and can be accessed by the pod
+  Normal  Created    8m55s  kubelet            spec.containers{fortio}: Container created
+  Normal  Started    8m55s  kubelet            spec.containers{fortio}: Container started

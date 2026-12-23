@@ -1,0 +1,42 @@
+Wed Dec 23 11:26:20 UTC 2026
+ProductName:		macOS
+ProductVersion:		27.3
+BuildVersion:		26C62
+Darwin arm64
+
+NAME               STATUS   ROLES           AGE   VERSION
+flask-assignment   Ready    control-plane   28h   v1.35.1
+
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                    SELECTOR
+flask-app   5/5     5            5           28h   flask-app    prithvi100x/flask-mongo-app:git-e7b3238   app=flask-app
+
+NAME        REFERENCE              TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+flask-app   Deployment/flask-app   cpu: 239%/70%   2         5         5          28h
+
+NAME                         READY   STATUS    RESTARTS      AGE     IP            NODE               NOMINATED NODE   READINESS GATES
+flask-app-69f9cd8479-928x5   1/1     Running   0             77s     10.244.0.21   flask-assignment   <none>           <none>
+flask-app-69f9cd8479-gf5z5   1/1     Running   0             9m45s   10.244.0.17   flask-assignment   <none>           <none>
+flask-app-69f9cd8479-j6czr   1/1     Running   0             77s     10.244.0.20   flask-assignment   <none>           <none>
+flask-app-69f9cd8479-jhpvx   1/1     Running   0             17s     10.244.0.22   flask-assignment   <none>           <none>
+flask-app-69f9cd8479-rcbft   1/1     Running   0             8m53s   10.244.0.18   flask-assignment   <none>           <none>
+flask-load-5t9lm             1/1     Running   0             112s    10.244.0.19   flask-assignment   <none>           <none>
+mongo-0                      1/1     Running   1 (27h ago)   28h     10.244.0.15   flask-assignment   <none>           <none>
+
+NAME                         CPU(cores)   MEMORY(bytes)
+flask-app-69f9cd8479-928x5   476m         81Mi
+flask-app-69f9cd8479-gf5z5   477m         79Mi
+flask-app-69f9cd8479-j6czr   455m         84Mi
+flask-app-69f9cd8479-rcbft   480m         75Mi
+flask-load-5t9lm             214m         36Mi
+mongo-0                      4m           282Mi
+
+NAME                    TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE
+service/flask-service   NodePort    10.101.150.222   <none>        5000:30230/TCP   28h
+service/mongo           ClusterIP   None             <none>        27017/TCP        28h
+
+NAME                              STATUS   VOLUME     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/mongo-pvc   Bound    mongo-pv   1Gi        RWO            manual         <unset>                 28h
+
+UTC                    MESSAGE
+2026-12-23T11:25:04Z   New size: 4; reason: cpu resource utilization (percentage of request) above target
+2026-12-23T11:26:04Z   New size: 5; reason: cpu resource utilization (percentage of request) above target

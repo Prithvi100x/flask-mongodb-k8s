@@ -39,9 +39,25 @@ The API rejects malformed JSON and arrays with 400, duplicate keys with 409 and 
 
 ### macOS Terminal
 
-The [local Minikube deployment](docs/macos/before.txt) shows two ready Flask replicas running `prithvi100x/flask-mongo-app:git-e7b3238`. At 16:47 IST on 23 December, the HPA reported 10% CPU against a 70% target. The third Flask pod marked `Terminating` belonged to the previous rollout. The MongoDB claim was bound to `mongo-pv`.
+On 23 December 2026, the Flask deployment on my Mac scaled from **2 to 4 to 5 pods, then back to 2**. Minikube used `prithvi100x/flask-mongo-app:git-e7b3238`. The [image IDs from all five pods](docs/macos/images.txt) match the [Docker Hub digest](docs/results/registry.txt).
+
+The [Fortio pod](docs/macos/load-events.txt) ran 50 clients against `GET /` for five minutes. It recorded **1,303,119 HTTP 200 responses** at 4,342.7 requests/s, with a p99 latency of 88.77 ms. The [raw log](docs/macos/fortio.txt) includes three socket read timeouts. Fortio reported zero failed requests in its final histogram.
+
+| kubectl output (IST) | Ready Flask pods | CPU vs. target |
+| --- | ---: | ---: |
+| [16:47:40 · before load](docs/macos/before.txt) | 2/2 | 10% / 70% |
+| [16:56:20 · under load](docs/macos/during.txt) | 5/5 | 239% / 70% |
+| [17:06:27 · after recovery](docs/macos/after.txt) | 2/2 | 1% / 70% |
+
+**Before load.** The two new replicas were ready. The pod marked `Terminating` belonged to the previous rollout. CPU fell to 1% by the time Fortio started at 16:54.
 
 ![Mac Terminal showing two ready Flask replicas before load and a bound MongoDB volume](docs/macos/before.webp)
+
+**Under load.** The HPA raised the replica count to four at 16:55:04 IST and to five a minute later. At 16:56:20, all five Flask pods were ready. CPU was 239% of the 200m request per pod.
+
+**After load.** Fortio stopped at 16:59:29. The [HPA events](docs/macos/after.txt) show the decision to return to two pods at 17:05:50, **6 min 21 s** later. Both were ready at 17:06:01. MongoDB kept the same bound volume throughout.
+
+The [original samples](docs/macos/hpa.csv) end at 17:01:24 IST. A [separate check of the same cluster](docs/macos/recovery.txt) resumed at 17:02:14. Its columns are UTC time, CPU percentage, desired replicas and ready replicas.
 
 ### Independent Linux load test
 
@@ -101,7 +117,14 @@ The [live test](scripts/verify.py) writes a unique document, checks DNS and veri
 
 Once both Flask pods are ready and CPU metrics are available, [Fortio](k8s/test/load.yaml) sends traffic to `GET /` for five minutes with 50 clients. This isolates Flask scaling from database performance. The test samples the deployment approximately every 15 seconds and waits up to 12 minutes for recovery. Local runs write to `runs/latest/` so they leave the committed measurements intact.
 
-To watch from another terminal, run `kubectl --context flask-assignment -n flask-mongo get hpa -w`. To preview the Deployment without applying it, run `bash scripts/deploy.sh --render prithvi100x/flask-mongo-app:git-e7b3238`. The HPA can show `<unknown>` while metrics-server collects its first samples.
+To watch from another terminal, run `kubectl --context flask-assignment -n flask-mongo get hpa -w`. The HPA can show `<unknown>` while metrics-server collects its first samples. After the test, check the scaling decisions and the current pod count together.
+
+```bash
+kubectl --context flask-assignment -n flask-mongo get events --field-selector reason=SuccessfulRescale --sort-by=.lastTimestamp
+kubectl --context flask-assignment -n flask-mongo get deploy,hpa,pods
+```
+
+To preview the Deployment without applying it, run `bash scripts/deploy.sh --render prithvi100x/flask-mongo-app:git-e7b3238`.
 
 ## Deployment choices
 
