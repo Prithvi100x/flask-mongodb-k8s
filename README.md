@@ -39,25 +39,37 @@ The API rejects malformed JSON and arrays with 400, duplicate keys with 409 and 
 
 ### macOS Terminal
 
-On 23 December 2026, the Flask deployment on my Mac scaled from **2 to 4 to 5 pods, then back to 2**. Minikube used `prithvi100x/flask-mongo-app:git-e7b3238`. The [image IDs from all five pods](docs/macos/images.txt) match the [Docker Hub digest](docs/results/registry.txt).
+On 23 December 2026, the Flask deployment on my Mac scaled from **2 to 4 to 5 pods, then back to 2**. The Horizontal Pod Autoscaler (HPA) targeted 70% of each pod’s CPU request. The [five running pods](docs/macos/images.txt) all used the same [Docker Hub image](#docker-hub-image).
 
 The [Fortio pod](docs/macos/load-events.txt) ran 50 clients against `GET /` for five minutes. It recorded **1,303,119 HTTP 200 responses** at 4,342.7 requests/s, with a p99 latency of 88.77 ms. The [raw log](docs/macos/fortio.txt) includes three socket read timeouts. Fortio reported zero failed requests in its final histogram.
 
-| kubectl output (IST) | Ready Flask pods | CPU vs. target |
+| Time (IST) and evidence | Ready Flask pods | CPU vs. target |
 | --- | ---: | ---: |
 | [16:47:40 · before load](docs/macos/before.txt) | 2/2 | 10% / 70% |
 | [16:56:20 · under load](docs/macos/during.txt) | 5/5 | 239% / 70% |
 | [17:06:27 · after recovery](docs/macos/after.txt) | 2/2 | 1% / 70% |
+| [17:12:24 · rescaling history](docs/macos/after.png) | 2/2 | 2% / 70% |
 
 **Before load.** The two new replicas were ready. The pod marked `Terminating` belonged to the previous rollout. CPU fell to 1% by the time Fortio started at 16:54.
 
 ![Mac Terminal showing two ready Flask replicas before load and a bound MongoDB volume](docs/macos/before.webp)
 
-**Under load.** The HPA raised the replica count to four at 16:55:04 IST and to five a minute later. At 16:56:20, all five Flask pods were ready. CPU was 239% of the 200m request per pod.
+**Under load.** The HPA raised the replica count to four at 16:55:04 IST and to five a minute later. The [saved Terminal output](docs/macos/during.txt) at 16:56:20 shows five ready Flask pods and average CPU usage at 239% of the 200m request per pod.
 
-**After load.** Fortio stopped at 16:59:29. The [HPA events](docs/macos/after.txt) show the decision to return to two pods at 17:05:50, **6 min 21 s** later. Both were ready at 17:06:01. MongoDB kept the same bound volume throughout.
+**After load.** Fortio stopped at 16:59:29. The [HPA events](docs/macos/after.txt) show the decision to return to two pods at 17:05:50, **6 min 21 s** later. Both were ready at 17:06:01. The screenshot below shows the same three scaling events in a later check at 17:12:24.
+
+![Mac Terminal showing rescaling to four, five and two replicas, two ready Flask pods and the completed Fortio pod](docs/macos/after.png)
 
 The [original samples](docs/macos/hpa.csv) end at 17:01:24 IST. A [separate check of the same cluster](docs/macos/recovery.txt) resumed at 17:02:14. Its columns are UTC time, CPU percentage, desired replicas and ready replicas.
+
+### Docker Hub image
+
+The deployment used [`prithvi100x/flask-mongo-app:git-e7b3238`](https://hub.docker.com/r/prithvi100x/flask-mongo-app/tags). The [registry record](docs/results/registry.txt) lists the image index and both platform manifests. The index digest matches the [image ID reported by Kubernetes](docs/macos/images.txt) on all five Flask pods.
+
+| Platform | Manifest digest prefix |
+| --- | --- |
+| `linux/amd64` | `6a84b253b99f` |
+| `linux/arm64` | `7c09f0e33e2c` |
 
 ### Independent Linux load test
 
