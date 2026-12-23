@@ -37,6 +37,14 @@ The API rejects malformed JSON and arrays with 400, duplicate keys with 409 and 
 
 ## Autoscaling results
 
+### macOS Terminal
+
+The [local Minikube deployment](docs/macos/before.txt) shows two ready Flask replicas running `prithvi100x/flask-mongo-app:git-e7b3238`. At 16:47 IST on 23 December, the HPA reported 10% CPU against a 70% target. The third Flask pod marked `Terminating` belonged to the previous rollout. The MongoDB claim was bound to `mongo-pv`.
+
+![Mac Terminal showing two ready Flask replicas before load and a bound MongoDB volume](docs/macos/before.webp)
+
+### Independent Linux load test
+
 [Download the continuous terminal recording](https://raw.githubusercontent.com/Prithvi100x/flask-mongodb-k8s/main/docs/screenshots/minikube.mp4) (MP4, 13 min 49 s) · [GitHub Actions job](https://github.com/Prithvi100x/flask-mongodb-k8s/actions/runs/51310523582/job/158508211355) · [Checksums](docs/screenshots/SHA256SUMS)
 
 On 23 December 2026, the Flask deployment went from **2 ready pods to 5 and back to 2**. The [HPA events](docs/results/hpa-events.txt) show the intermediate step to four replicas. The test ran on a GitHub-hosted Linux AMD64 runner using Minikube 1.38.1 and Kubernetes 1.35.1. The [running image ID](docs/results/live.md) matches the [Docker Hub digest](docs/results/registry.txt).
@@ -51,19 +59,22 @@ Fortio sent **1,387,760 requests** to `GET /` in five minutes. All returned HTTP
 
 The [CPU samples](docs/results/hpa.csv) peaked at **248%** at 10:39:19 UTC. The verifier first saw Fortio finish at 10:42:52 UTC and confirmed two ready pods at 10:49:26 UTC, **6 min 34 s** later. The terminal refreshes every three seconds, independently of the verifier.
 
-### Before load
+<details>
+<summary>Linux terminal screenshots and verification commands</summary>
+
+#### Before load
 
 ![Two ready Flask pods, CPU at 1% and a bound MongoDB claim](docs/screenshots/before.png)
 
-### During load
+#### During load
 
 ![Five ready Flask pods and the running Fortio pod with CPU at 234% of the request](docs/screenshots/during.png)
 
-### After load
+#### After load
 
 ![Two ready Flask pods, the completed Fortio pod and CPU back at 1%](docs/screenshots/after.png)
 
-### Verify the captures
+#### Verify the captures
 
 The [workflow](.github/workflows/minikube.yml) opens one Xfce Terminal on a virtual display. The [capture script](.github/live.sh) records it at one frame per second while `watch` refreshes the deployment, HPA, pods, PVC and CPU readings. The PNGs are direct screenshots from that session. The matching terminal text is available for [before](docs/results/terminal-before.txt), [during](docs/results/terminal-during.txt) and [after](docs/results/terminal-after.txt) load.
 
@@ -74,6 +85,8 @@ To verify the files, compare their SHA-256 values with the ones printed in the G
 ```
 
 [Fortio output](docs/results/fortio.txt) · [Load pod](docs/results/load-events.txt) · [Final state](docs/results/after.txt)
+
+</details>
 
 ## Reproduce the checks
 
