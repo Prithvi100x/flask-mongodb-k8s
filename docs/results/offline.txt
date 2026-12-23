@@ -1,5 +1,5 @@
 test_access_and_secrets (test_offline.Configuration.test_access_and_secrets) ... ok
-test_render_local_image (test_offline.Configuration.test_render_local_image) ... ok
+test_deployment_image_override (test_offline.Configuration.test_deployment_image_override) ... ok
 test_requests_limits (test_offline.Configuration.test_requests_limits) ... ok
 test_resources_and_namespace (test_offline.Configuration.test_resources_and_namespace) ... ok
 test_scaling (test_offline.Configuration.test_scaling) ... ok
@@ -24,6 +24,6 @@ test_simulated_scale_cycle (test_offline.Measurement.test_simulated_scale_cycle)
 test_simulated_traffic_errors (test_offline.Measurement.test_simulated_traffic_errors) ... ok
 
 ----------------------------------------------------------------------
-Ran 24 tests in 0.454s
+Ran 24 tests in 0.333s
 
 OK

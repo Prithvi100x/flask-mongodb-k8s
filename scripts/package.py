@@ -7,16 +7,19 @@ ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ("live.md", "resources.txt", "hpa.csv", "fortio.txt", "hpa-events.txt", "load-events.txt")
 SOURCE = (
     "README.md", "Run.command", ".gitignore", ".gitattributes",
+    ".github/workflows/*.yml", ".github/*.sh",
     "app/*.py", "app/Dockerfile", "app/.dockerignore", "app/requirements.txt",
-    "scripts/*.py", "scripts/*.sh", "tests/*.py", "k8s/*.yaml", "k8s/test/*.yaml",
+    "scripts/*.py", "scripts/*.sh", "tests/*.py",
+    "k8s/00-namespace.yaml", "k8s/0[2-9]-*.yaml", "k8s/test/load.yaml",
     "k8s/01-secret.yaml.in", "docs/screenshots/*.png", "docs/results/offline.txt",
+    "docs/results/terminal-*.txt",
     "docs/results/routes.txt", "docs/results/registry.txt", "docs/results/after.txt",
 )
 
 
 def package(destination, include_run=False):
     files = [p for pattern in SOURCE for p in sorted(ROOT.glob(pattern))
-             if p.name != "01-secret.yaml" and not p.is_symlink()]
+             if not p.is_symlink()]
     files.extend(ROOT / "docs/results" / name for name in RESULTS)
     if include_run:
         run = ROOT / "runs/latest"

@@ -4,6 +4,19 @@ cd "$(dirname "$0")/.."
 export PATH="$PWD/.tools:$PATH:$HOME/.docker/bin"
 profile=flask-assignment
 k() { kubectl --context "$profile" -n flask-mongo "$@"; }
+render_flask() {
+  # Unlike set image, patch also emits YAML when the requested tag is unchanged.
+  local image=${1:?Provide a Flask image}
+  [[ "$image" =~ ^[a-zA-Z0-9._/@:-]+$ ]] || { echo "Invalid image reference" >&2; return 1; }
+  kubectl patch --local -f k8s/07-flask-deployment.yaml -o yaml \
+    -p "spec: {template: {spec: {containers: [{name: flask-app, image: '$image'}]}}}"
+}
+
+if [[ "${1:-}" == --render ]]; then
+  render_flask "${2:-}"
+  exit
+fi
+
 for tool in python3 kubectl docker minikube; do
   command -v "$tool" >/dev/null || { echo "Missing $tool. See README.md." >&2; exit 1; }
 done
@@ -28,8 +41,7 @@ PY
 fi
 for resource in k8s/0[2-6]-*.yaml; do k apply -f "$resource"; done
 k rollout status statefulset/mongo --timeout=600s
-kubectl --context "$profile" set image --local -f k8s/07-flask-deployment.yaml \
-  "flask-app=$IMAGE" -o yaml | k apply -f -
+render_flask "$IMAGE" | k apply -f -
 k apply -f k8s/08-flask-service.yaml
 k apply -f k8s/09-flask-hpa.yaml
 k rollout status deployment/flask-app --timeout=600s

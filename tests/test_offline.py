@@ -120,13 +120,13 @@ class Configuration(unittest.TestCase):
         self.assertEqual(spec["metrics"][0]["resource"],
                          {"name": "cpu", "target": {"type": "Utilization", "averageUtilization": 70}})
 
-    def test_render_local_image(self):
-        path = ROOT / "k8s/07-flask-deployment.yaml"
-        result = subprocess.check_output(["kubectl", "set", "image", "--local", "-f", str(path),
-                                          "flask-app=flask-mongo-app:test", "-o", "json"])
-        rendered = json.loads(result)["spec"]["template"]["spec"]["containers"][0]
-        self.assertEqual(rendered["image"], "flask-mongo-app:test")
-        self.assertEqual(rendered["imagePullPolicy"], "IfNotPresent")
+    def test_deployment_image_override(self):
+        for image in [self.flask["image"], "flask-mongo-app:test"]:
+            with self.subTest(image=image):
+                result = subprocess.check_output(
+                    ["bash", "scripts/deploy.sh", "--render", image], cwd=ROOT)
+                self.assertIn("image: " + image, result.decode())
+                self.assertIn("imagePullPolicy: IfNotPresent", result.decode())
 
     def test_shell_syntax(self):
         for path in [ROOT / "Run.command", *ROOT.glob("scripts/*.sh")]:

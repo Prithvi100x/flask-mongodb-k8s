@@ -1,0 +1,12 @@
+Name:      docker.io/prithvi100x/flask-mongo-app:git-e7b3238
+MediaType: application/vnd.oci.image.index.v1+json
+Digest:    sha256:02216f2930b0bd6a705b76327f44e7f6f27e0192cb106ea59d6890943a583a15
+
+Manifests:
+  Name:      docker.io/prithvi100x/flask-mongo-app:git-e7b3238@sha256:6a84b253b99fc1817a0d4f20793f76f4d4812d692cfbb57599e1d35037330a2f
+  MediaType: application/vnd.docker.distribution.manifest.v2+json
+  Platform:  linux/amd64
+
+  Name:      docker.io/prithvi100x/flask-mongo-app:git-e7b3238@sha256:7c09f0e33e2cc9f962c424663a184e28943fd0663dae87e77792e3f457ca4cef
+  MediaType: application/vnd.docker.distribution.manifest.v2+json
+  Platform:  linux/arm64

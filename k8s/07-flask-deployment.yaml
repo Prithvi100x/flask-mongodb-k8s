@@ -13,7 +13,7 @@ spec:
       automountServiceAccountToken: false
       containers:
         - name: flask-app
-          image: flask-mongo-app:local
+          image: prithvi100x/flask-mongo-app:git-e7b3238
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
