@@ -16,7 +16,7 @@ jobs:
       - name: Install Minikube and the terminal capture tools
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends xterm xvfb xauth openbox imagemagick fonts-dejavu-core
+          sudo apt-get install -y --no-install-recommends xfce4-terminal tmux xvfb xauth openbox imagemagick fonts-dejavu-core dbus-x11 ffmpeg
           curl -fLsS --retry 3 -o minikube https://github.com/kubernetes/minikube/releases/download/v1.38.1/minikube-linux-amd64
           echo '099477eaf248bcb5bcea8ce78a2898e93ac01461c35189da1848c3de82ecd22e  minikube' | sha256sum -c -
           sudo install -m 755 minikube /usr/local/bin/minikube
@@ -31,7 +31,7 @@ jobs:
           bash scripts/deploy.sh
           kubectl --context flask-assignment version
       - name: Test storage, authentication and scaling in a fresh cluster
-        run: xvfb-run -a -s "-screen 0 1360x780x24" bash .github/live.sh
+        run: xvfb-run -a -s "-screen 0 1500x840x24" dbus-run-session -- bash .github/live.sh
       - if: failure()
         run: |
           kubectl --context flask-assignment -n flask-mongo get pods,deploy,svc,hpa,pvc
