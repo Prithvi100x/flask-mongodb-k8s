@@ -5,6 +5,7 @@ from bson.errors import InvalidDocument
 from flask import Flask, jsonify, request
 from pymongo import MongoClient
 from pymongo.errors import DocumentTooLarge, DuplicateKeyError, PyMongoError
+
 from storage import insert, mongo_uri, read_all
 
 app = Flask(__name__)
@@ -18,17 +19,25 @@ def index():
     return f"Welcome to the Flask app! The current time is: {datetime.now(timezone.utc)}"
 
 
-@app.route("/data", methods=["GET", "POST"])
-def data():
-    if request.method == "POST":
-        try:
-            body, status = insert(collection, request.get_json(silent=True))
-        except DuplicateKeyError:
-            return jsonify(error="Duplicate document key"), 409
-        except (InvalidDocument, DocumentTooLarge, OverflowError):
-            return jsonify(error="Invalid MongoDB document"), 400
-        return jsonify(body), status
-    return jsonify(read_all(collection)), 200
+@app.get("/data")
+def get_data():
+    return jsonify(read_all(collection))
+
+
+@app.post("/data")
+def post_data():
+    try:
+        body, status = insert(collection, request.get_json(silent=True))
+    except DuplicateKeyError:
+        return jsonify(error="Duplicate document key"), 409
+    except (InvalidDocument, DocumentTooLarge, OverflowError):
+        return jsonify(error="Invalid MongoDB document"), 400
+    return jsonify(body), status
+
+
+@app.errorhandler(413)
+def too_large(_error):
+    return jsonify(error="Request body exceeds 1 MiB"), 413
 
 
 @app.errorhandler(PyMongoError)

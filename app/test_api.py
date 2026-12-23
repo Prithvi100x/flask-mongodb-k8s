@@ -29,6 +29,20 @@ class Routes(unittest.TestCase):
             self.assertEqual(response.status_code, 400)
         self.db.insert_one.assert_not_called()
 
+    def test_invalid_numbers(self):
+        for value in ("NaN", "Infinity", "1e999"):
+            with self.subTest(value=value):
+                response = self.http.post("/data", data='{"x":[' + value + ']}',
+                                          content_type="application/json")
+                self.assertEqual(response.status_code, 400)
+        self.db.insert_one.assert_not_called()
+
+    def test_oversize_body(self):
+        response = self.http.post("/data", json={"text": "x" * 1024**2})
+        self.assertEqual(response.status_code, 413)
+        self.assertTrue(response.is_json)
+        self.db.insert_one.assert_not_called()
+
     def test_get(self):
         self.db.find.return_value = iter([{"k": 1}])
         self.assertEqual(self.http.get("/data").json, [{"k": 1}])

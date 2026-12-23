@@ -1,4 +1,4 @@
-"""Connection settings and document operations, independent of the web server."""
+import json
 from urllib.parse import quote_plus
 
 
@@ -17,6 +17,11 @@ def mongo_uri(env):
 def insert(collection, document):
     if not isinstance(document, dict):
         return {"error": "Body must be a JSON object"}, 400
+    # Python accepts NaN and infinities, but clients cannot parse them as JSON.
+    try:
+        json.dumps(document, allow_nan=False, ensure_ascii=False).encode("utf-8")
+    except ValueError:
+        return {"error": "Invalid JSON value"}, 400
     collection.insert_one(document)
     return {"status": "Data inserted"}, 201
 

@@ -1,0 +1,35 @@
+name: Build Flask images
+on: workflow_dispatch
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: amd64
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and run the Flask tests on the native CPU
+        run: |
+          docker build --progress=plain --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            -t flask-mongo-app:"$GITHUB_SHA" ./app
+          docker run --rm flask-mongo-app:"$GITHUB_SHA" gunicorn --check-config app:app
+          docker image inspect --format '{{.Id}} {{.Os}}/{{.Architecture}}' flask-mongo-app:"$GITHUB_SHA"
+          docker save flask-mongo-app:"$GITHUB_SHA" | gzip > image.tar.gz
+          sha256sum image.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flask-${{ matrix.arch }}
+          path: image.tar.gz
+          retention-days: 3
+          compression-level: 0
