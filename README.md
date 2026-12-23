@@ -35,6 +35,10 @@ curl -i http://127.0.0.1:8080/data
 
 The API rejects malformed JSON and arrays with 400, duplicate keys with 409 and bodies over 1 MiB with 413. Use sample data only. This local API has no client authentication or pagination.
 
+### Flask and MongoDB test results
+
+In the [Minikube test on GitHub Actions](docs/results/live.md), `POST /data` returned 201 and `GET /data` returned 200 with the inserted document. After Kubernetes replaced `mongo-0`, Flask retrieved the same document from the persistent volume. MongoDB rejected an unauthenticated read with error code 13.
+
 ## Autoscaling results
 
 ### macOS Terminal
@@ -54,7 +58,9 @@ The [Fortio pod](docs/macos/load-events.txt) ran 50 clients against `GET /` for 
 
 ![Mac Terminal showing two ready Flask replicas before load and a bound MongoDB volume](docs/macos/before.webp)
 
-**Under load.** The HPA raised the replica count to four at 16:55:04 IST and to five a minute later. The [saved Terminal output](docs/macos/during.txt) at 16:56:20 shows five ready Flask pods and average CPU usage at 239% of the 200m request per pod.
+**Under load.** The HPA raised the replica count to four at 16:55:04 IST and to five a minute later. The screenshot below shows [saved kubectl output](docs/macos/during.txt) reopened in Mac Terminal. At 16:56:20 IST (11:26:20 UTC), all five Flask pods were ready and CPU usage averaged 239% of the 200m request per pod.
+
+![Saved kubectl output in Mac Terminal showing five ready Flask pods, 239% CPU against a 70% target and the running load generator](docs/macos/during.png)
 
 **After load.** Fortio stopped at 16:59:29. The [HPA events](docs/macos/after.txt) show the decision to return to two pods at 17:05:50, **6 min 21 s** later. Both were ready at 17:06:01. The screenshot below shows the same three scaling events in a later check at 17:12:24.
 
@@ -70,6 +76,8 @@ The deployment used [`prithvi100x/flask-mongo-app:git-e7b3238`](https://hub.dock
 | --- | --- |
 | `linux/amd64` | `6a84b253b99f` |
 | `linux/arm64` | `7c09f0e33e2c` |
+
+![Docker Hub showing the latest and git-e7b3238 tags for prithvi100x/flask-mongo-app, each with Linux AMD64 and ARM64 images](docs/screenshots/docker-hub.webp)
 
 ### Independent Linux load test
 
