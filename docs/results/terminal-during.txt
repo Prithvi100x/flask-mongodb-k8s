@@ -1,0 +1,31 @@
++ date -u
+Wed Dec 23 10:19:04 UTC 2026
++ kubectl config current-context
+flask-assignment
++ kubectl -n flask-mongo get deployments -o wide
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES                                    SELECTOR
+flask-app   5/5     5            5           4m56s   flask-app    prithvi100x/flask-mongo-app:git-e7b3238   app=flask-app
++ kubectl -n flask-mongo get hpa
+NAME        REFERENCE              TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+flask-app   Deployment/flask-app   cpu: 238%/70%   2         5         5          4m56s
++ kubectl -n flask-mongo get pods
+NAME                         READY   STATUS    RESTARTS   AGE
+flask-app-69f9cd8479-56x5g   1/1     Running   0          56s
+flask-app-69f9cd8479-7nmsw   1/1     Running   0          56s
+flask-app-69f9cd8479-hk6bt   1/1     Running   0          116s
+flask-app-69f9cd8479-l8cth   1/1     Running   0          4m56s
+flask-app-69f9cd8479-r6hzh   1/1     Running   0          4m56s
+flask-load-z65x7             1/1     Running   0          2m27s
+mongo-0                      1/1     Running   0          2m42s
++ kubectl -n flask-mongo top pods -l app=flask-app
+NAME                         CPU(cores)   MEMORY(bytes)
+flask-app-69f9cd8479-56x5g   468m         77Mi
+flask-app-69f9cd8479-7nmsw   447m         76Mi
+flask-app-69f9cd8479-hk6bt   456m         76Mi
+flask-app-69f9cd8479-l8cth   493m         77Mi
+flask-app-69f9cd8479-r6hzh   495m         77Mi
++ set +x
++ kubectl -n flask-mongo get pvc
+NAME        STATUS   VOLUME     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+mongo-pvc   Bound    mongo-pv   1Gi        RWO            manual         <unset>                 5m20s
++ set +x

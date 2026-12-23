@@ -1,409 +1,397 @@
-{"ts":1797923178.344746,"level":"info","r":1,"file":"scli.go","line":124,"msg":"Starting","command":"Φορτίο","version":"1.75.1 h1:KJa0as+u9Ht9fcTyBlpQsdqJi9ysXpSpcOjDn4UxmCI= go1.25.8 arm64 linux","go-max-procs":2}
+{"ts":1798020999.659605,"level":"info","r":1,"file":"scli.go","line":124,"msg":"Starting","command":"Φορτίο","version":"1.75.1 h1:KJa0as+u9Ht9fcTyBlpQsdqJi9ysXpSpcOjDn4UxmCI= go1.25.8 amd64 linux","go-max-procs":2}
 Fortio 1.75.1 running at 0 queries per second, 2->2 procs, for 5m0s: http://flask-service:5000/
-{"ts":1797923178.345125,"level":"info","r":1,"file":"httprunner.go","line":121,"msg":"Starting http test","run":0,"url":"http://flask-service:5000/","threads":50,"qps":"-1.0","warmup":"parallel","conn-reuse":"[100, 200]"}
+{"ts":1798020999.660078,"level":"info","r":1,"file":"httprunner.go","line":121,"msg":"Starting http test","run":0,"url":"http://flask-service:5000/","threads":50,"qps":"-1.0","warmup":"parallel","conn-reuse":"[100, 200]"}
 Starting at max qps with 50 thread(s) [gomax 2] for 5m0s
-{"ts":1797923478.360817,"level":"info","r":254,"file":"periodic.go","line":882,"msg":"T037 ended after 5m0.000218304s : 58859 calls. qps=196.19652389838018"}
-{"ts":1797923478.360941,"level":"info","r":236,"file":"periodic.go","line":882,"msg":"T019 ended after 5m0.000367471s : 51174 calls. qps=170.57979105624534"}
-{"ts":1797923478.360950,"level":"info","r":233,"file":"periodic.go","line":882,"msg":"T016 ended after 5m0.000377721s : 55520 calls. qps=185.06643365507205"}
-{"ts":1797923478.361073,"level":"info","r":256,"file":"periodic.go","line":882,"msg":"T039 ended after 5m0.000498679s : 53401 calls. qps=178.00303744541097"}
-{"ts":1797923478.361090,"level":"info","r":227,"file":"periodic.go","line":882,"msg":"T010 ended after 5m0.000517762s : 57197 calls. qps=190.65633761797773"}
-{"ts":1797923478.361175,"level":"info","r":226,"file":"periodic.go","line":882,"msg":"T009 ended after 5m0.000602429s : 56522 calls. qps=188.40628832862708"}
-{"ts":1797923478.361186,"level":"info","r":253,"file":"periodic.go","line":882,"msg":"T036 ended after 5m0.000613346s : 56810 calls. qps=189.36627950983308"}
-{"ts":1797923478.361262,"level":"info","r":245,"file":"periodic.go","line":882,"msg":"T028 ended after 5m0.000688929s : 51400 calls. qps=171.33293987923022"}
-{"ts":1797923478.361339,"level":"info","r":225,"file":"periodic.go","line":882,"msg":"T008 ended after 5m0.000764971s : 57354 calls. qps=191.17951251072378"}
-{"ts":1797923478.361585,"level":"info","r":252,"file":"periodic.go","line":882,"msg":"T035 ended after 5m0.001012221s : 60709 calls. qps=202.362650547585"}
-{"ts":1797923478.361739,"level":"info","r":228,"file":"periodic.go","line":882,"msg":"T011 ended after 5m0.001166429s : 54220 calls. qps=180.73263062739463"}
-{"ts":1797923478.361938,"level":"info","r":249,"file":"periodic.go","line":882,"msg":"T032 ended after 5m0.001365304s : 56337 calls. qps=187.78914536909556"}
-{"ts":1797923478.366696,"level":"info","r":259,"file":"periodic.go","line":882,"msg":"T042 ended after 5m0.006123429s : 59060 calls. qps=196.86264841849885"}
-{"ts":1797923478.367222,"level":"info","r":224,"file":"periodic.go","line":882,"msg":"T007 ended after 5m0.006648804s : 53063 calls. qps=176.872746692581"}
-{"ts":1797923478.367236,"level":"info","r":230,"file":"periodic.go","line":882,"msg":"T013 ended after 5m0.006663846s : 57861 calls. qps=192.86571590856838"}
-{"ts":1797923478.367234,"level":"info","r":248,"file":"periodic.go","line":882,"msg":"T031 ended after 5m0.006659721s : 55025 calls. qps=183.41259507762965"}
-{"ts":1797923478.367278,"level":"info","r":265,"file":"periodic.go","line":882,"msg":"T048 ended after 5m0.006705179s : 56574 calls. qps=188.57578521868348"}
-{"ts":1797923478.367327,"level":"info","r":223,"file":"periodic.go","line":882,"msg":"T006 ended after 5m0.006754054s : 56838 calls. qps=189.45573468579107"}
-{"ts":1797923478.367372,"level":"info","r":255,"file":"periodic.go","line":882,"msg":"T038 ended after 5m0.006791887s : 55169 calls. qps=183.89250340965563"}
-{"ts":1797923478.367554,"level":"info","r":241,"file":"periodic.go","line":882,"msg":"T024 ended after 5m0.006980554s : 55086 calls. qps=183.61572753499564"}
-{"ts":1797923478.367661,"level":"info","r":231,"file":"periodic.go","line":882,"msg":"T014 ended after 5m0.007088054s : 53026 calls. qps=176.74915730809514"}
-{"ts":1797923478.367711,"level":"info","r":220,"file":"periodic.go","line":882,"msg":"T003 ended after 5m0.007138137s : 52426 calls. qps=174.74917538815146"}
-{"ts":1797923478.367893,"level":"info","r":247,"file":"periodic.go","line":882,"msg":"T030 ended after 5m0.007320054s : 58304 calls. qps=194.3419246887227"}
-{"ts":1797923478.367907,"level":"info","r":218,"file":"periodic.go","line":882,"msg":"T001 ended after 5m0.007334887s : 52273 calls. qps=174.23907325362234"}
-{"ts":1797923478.367943,"level":"info","r":239,"file":"periodic.go","line":882,"msg":"T022 ended after 5m0.007369887s : 56855 calls. qps=189.5120110596445"}
-{"ts":1797923478.368113,"level":"info","r":237,"file":"periodic.go","line":882,"msg":"T020 ended after 5m0.007540679s : 56803 calls. qps=189.33857419529892"}
-{"ts":1797923478.368243,"level":"info","r":262,"file":"periodic.go","line":882,"msg":"T045 ended after 5m0.007670554s : 56179 calls. qps=187.2585454107182"}
-{"ts":1797923478.368366,"level":"info","r":261,"file":"periodic.go","line":882,"msg":"T044 ended after 5m0.007793762s : 53782 calls. qps=179.2686760753487"}
-{"ts":1797923478.368378,"level":"info","r":244,"file":"periodic.go","line":882,"msg":"T027 ended after 5m0.007806346s : 54773 calls. qps=182.57191593484777"}
-{"ts":1797923478.368407,"level":"info","r":240,"file":"periodic.go","line":882,"msg":"T023 ended after 5m0.007830304s : 57504 calls. qps=191.67499708834535"}
-{"ts":1797923478.368484,"level":"info","r":260,"file":"periodic.go","line":882,"msg":"T043 ended after 5m0.007911554s : 52890 calls. qps=176.29535076604157"}
-{"ts":1797923478.368586,"level":"info","r":251,"file":"periodic.go","line":882,"msg":"T034 ended after 5m0.008013596s : 52514 calls. qps=175.04199094733838"}
-{"ts":1797923478.368780,"level":"info","r":246,"file":"periodic.go","line":882,"msg":"T029 ended after 5m0.008206637s : 52315 calls. qps=174.3785631281061"}
-{"ts":1797923478.368793,"level":"info","r":234,"file":"periodic.go","line":882,"msg":"T017 ended after 5m0.008221012s : 52834 calls. qps=176.10850736615882"}
-{"ts":1797923478.368890,"level":"info","r":238,"file":"periodic.go","line":882,"msg":"T021 ended after 5m0.008317221s : 57150 calls. qps=190.4947187110838"}
-{"ts":1797923478.368958,"level":"info","r":258,"file":"periodic.go","line":882,"msg":"T041 ended after 5m0.008385179s : 55475 calls. qps=184.9114982799592"}
-{"ts":1797923478.369014,"level":"info","r":242,"file":"periodic.go","line":882,"msg":"T025 ended after 5m0.008441137s : 52982 calls. qps=176.60169760292035"}
-{"ts":1797923478.369332,"level":"info","r":266,"file":"periodic.go","line":882,"msg":"T049 ended after 5m0.008759596s : 56637 calls. qps=188.78448774718757"}
-{"ts":1797923478.369517,"level":"info","r":232,"file":"periodic.go","line":882,"msg":"T015 ended after 5m0.008943971s : 56366 calls. qps=187.88106532400099"}
-{"ts":1797923478.369535,"level":"info","r":263,"file":"periodic.go","line":882,"msg":"T046 ended after 5m0.008963137s : 53879 calls. qps=179.59130099521724"}
-{"ts":1797923478.369542,"level":"info","r":264,"file":"periodic.go","line":882,"msg":"T047 ended after 5m0.008968304s : 53204 calls. qps=177.34136516241816"}
-{"ts":1797923478.369609,"level":"info","r":222,"file":"periodic.go","line":882,"msg":"T005 ended after 5m0.009036429s : 55892 calls. qps=186.3010550124792"}
-{"ts":1797923478.369682,"level":"info","r":243,"file":"periodic.go","line":882,"msg":"T026 ended after 5m0.009108721s : 52969 calls. qps=176.55797260895724"}
-{"ts":1797923478.370003,"level":"info","r":250,"file":"periodic.go","line":882,"msg":"T033 ended after 5m0.009430096s : 58479 calls. qps=194.92387283055504"}
-{"ts":1797923478.370113,"level":"info","r":257,"file":"periodic.go","line":882,"msg":"T040 ended after 5m0.009540471s : 55210 calls. qps=184.02748097051534"}
-{"ts":1797923478.370208,"level":"info","r":219,"file":"periodic.go","line":882,"msg":"T002 ended after 5m0.009635637s : 61631 calls. qps=205.4300685014368"}
-{"ts":1797923478.370268,"level":"info","r":217,"file":"periodic.go","line":882,"msg":"T000 ended after 5m0.009695429s : 52875 calls. qps=176.24430411954253"}
-{"ts":1797923478.370285,"level":"info","r":235,"file":"periodic.go","line":882,"msg":"T018 ended after 5m0.009712096s : 51768 calls. qps=172.55441378322706"}
-{"ts":1797923478.379172,"level":"info","r":221,"file":"periodic.go","line":882,"msg":"T004 ended after 5m0.018598804s : 51527 calls. qps=171.7460190981767"}
-{"ts":1797923478.379193,"level":"info","r":229,"file":"periodic.go","line":882,"msg":"T012 ended after 5m0.018620679s : 57892 calls. qps=192.9613564284085"}
-Ended after 5m0.018641762s : 2764593 calls. qps=9214.7
-{"ts":1797923478.379289,"level":"info","r":1,"file":"periodic.go","line":598,"msg":"Run ended","run":0,"elapsed":300018641762,"calls":2764593,"qps":9214.737403528103}
-Aggregated Function Time : count 2764593 avg 0.005425628 +/- 0.01463 min 9.375e-05 max 0.38414475 sum 14999.6532
+{"ts":1798021299.684819,"level":"info","r":223,"file":"periodic.go","line":882,"msg":"T011 ended after 5m0.000135686s : 40747 calls. qps=135.8232719022784"}
+{"ts":1798021299.684871,"level":"info","r":258,"file":"periodic.go","line":882,"msg":"T030 ended after 5m0.000200663s : 40170 calls. qps=133.89991043747423"}
+{"ts":1798021299.684887,"level":"info","r":275,"file":"periodic.go","line":882,"msg":"T047 ended after 5m0.000218409s : 37187 calls. qps=123.95657642256033"}
+{"ts":1798021299.685125,"level":"info","r":276,"file":"periodic.go","line":882,"msg":"T048 ended after 5m0.000452636s : 40332 calls. qps=134.4397971590266"}
+{"ts":1798021299.685157,"level":"info","r":259,"file":"periodic.go","line":882,"msg":"T031 ended after 5m0.00048886s : 38564 calls. qps=128.54645719592978"}
+{"ts":1798021299.685273,"level":"info","r":246,"file":"periodic.go","line":882,"msg":"T018 ended after 5m0.00060377s : 38711 calls. qps=129.0364069722952"}
+{"ts":1798021299.685541,"level":"info","r":272,"file":"periodic.go","line":882,"msg":"T044 ended after 5m0.00087304s : 39593 calls. qps=131.97628259808747"}
+{"ts":1798021299.685644,"level":"info","r":263,"file":"periodic.go","line":882,"msg":"T035 ended after 5m0.000976163s : 40824 calls. qps=136.07955721390397"}
+{"ts":1798021299.686055,"level":"info","r":268,"file":"periodic.go","line":882,"msg":"T040 ended after 5m0.00138552s : 40275 calls. qps=134.2493799826635"}
+{"ts":1798021299.686089,"level":"info","r":215,"file":"periodic.go","line":882,"msg":"T003 ended after 5m0.001420942s : 40438 calls. qps=134.79269489132847"}
+{"ts":1798021299.686243,"level":"info","r":270,"file":"periodic.go","line":882,"msg":"T042 ended after 5m0.001575021s : 38664 calls. qps=128.87932337453074"}
+{"ts":1798021299.694171,"level":"info","r":217,"file":"periodic.go","line":882,"msg":"T005 ended after 5m0.009499586s : 43121 calls. qps=143.73211534803096"}
+{"ts":1798021299.694409,"level":"info","r":214,"file":"periodic.go","line":882,"msg":"T002 ended after 5m0.009739272s : 41121 calls. qps=137.06555027108027"}
+{"ts":1798021299.694610,"level":"info","r":220,"file":"periodic.go","line":882,"msg":"T008 ended after 5m0.00994059s : 38962 calls. qps=129.8690300840608"}
+{"ts":1798021299.695128,"level":"info","r":264,"file":"periodic.go","line":882,"msg":"T036 ended after 5m0.01045683s : 38414 calls. qps=128.04220361481325"}
+{"ts":1798021299.695200,"level":"info","r":213,"file":"periodic.go","line":882,"msg":"T001 ended after 5m0.010530239s : 38072 calls. qps=126.90221229791625"}
+{"ts":1798021299.695532,"level":"info","r":260,"file":"periodic.go","line":882,"msg":"T032 ended after 5m0.010858515s : 39349 calls. qps=131.15858604175364"}
+{"ts":1798021299.695713,"level":"info","r":247,"file":"periodic.go","line":882,"msg":"T019 ended after 5m0.011041768s : 40401 calls. qps=134.66504353277202"}
+{"ts":1798021299.695874,"level":"info","r":245,"file":"periodic.go","line":882,"msg":"T017 ended after 5m0.011203958s : 39536 calls. qps=131.78174507621"}
+{"ts":1798021299.696250,"level":"info","r":273,"file":"periodic.go","line":882,"msg":"T045 ended after 5m0.011578604s : 40585 calls. qps=135.2781122276955"}
+{"ts":1798021299.696279,"level":"info","r":224,"file":"periodic.go","line":882,"msg":"T012 ended after 5m0.01160983s : 40805 calls. qps=136.01140310243974"}
+{"ts":1798021299.696410,"level":"info","r":249,"file":"periodic.go","line":882,"msg":"T021 ended after 5m0.011740298s : 38933 calls. qps=129.77158814294424"}
+{"ts":1798021299.696560,"level":"info","r":266,"file":"periodic.go","line":882,"msg":"T038 ended after 5m0.011889919s : 40264 calls. qps=134.20801425860438"}
+{"ts":1798021299.696602,"level":"info","r":219,"file":"periodic.go","line":882,"msg":"T007 ended after 5m0.011932693s : 43751 calls. qps=145.83086615014767"}
+{"ts":1798021299.696805,"level":"info","r":216,"file":"periodic.go","line":882,"msg":"T004 ended after 5m0.012130782s : 42945 calls. qps=143.14421182923914"}
+{"ts":1798021299.697193,"level":"info","r":265,"file":"periodic.go","line":882,"msg":"T037 ended after 5m0.01252439s : 42149 calls. qps=140.49080146137027"}
+{"ts":1798021299.697196,"level":"info","r":212,"file":"periodic.go","line":882,"msg":"T000 ended after 5m0.0125271s : 38645 calls. qps=128.8112878937181"}
+{"ts":1798021299.700276,"level":"info","r":271,"file":"periodic.go","line":882,"msg":"T043 ended after 5m0.015605264s : 42116 calls. qps=140.379364476524"}
+{"ts":1798021299.700310,"level":"info","r":261,"file":"periodic.go","line":882,"msg":"T033 ended after 5m0.015641127s : 42625 calls. qps=142.07592590799743"}
+{"ts":1798021299.700332,"level":"info","r":251,"file":"periodic.go","line":882,"msg":"T023 ended after 5m0.01566348s : 40040 calls. qps=133.4596985222713"}
+{"ts":1798021299.701093,"level":"info","r":243,"file":"periodic.go","line":882,"msg":"T015 ended after 5m0.016419846s : 38355 calls. qps=127.84300279193992"}
+{"ts":1798021299.701225,"level":"info","r":218,"file":"periodic.go","line":882,"msg":"T006 ended after 5m0.016553225s : 39984 calls. qps=133.27264635966154"}
+{"ts":1798021299.701465,"level":"info","r":252,"file":"periodic.go","line":882,"msg":"T024 ended after 5m0.016793741s : 41901 calls. qps=139.66218183163608"}
+{"ts":1798021299.701620,"level":"info","r":256,"file":"periodic.go","line":882,"msg":"T028 ended after 5m0.016947329s : 39680 calls. qps=132.2591951996856"}
+{"ts":1798021299.701838,"level":"info","r":221,"file":"periodic.go","line":882,"msg":"T009 ended after 5m0.017168196s : 40256 calls. qps=134.17898796278524"}
+{"ts":1798021299.701970,"level":"info","r":244,"file":"periodic.go","line":882,"msg":"T016 ended after 5m0.017300533s : 41071 calls. qps=136.89543878647908"}
+{"ts":1798021299.702047,"level":"info","r":250,"file":"periodic.go","line":882,"msg":"T022 ended after 5m0.017377747s : 40821 calls. qps=136.06211848976199"}
+{"ts":1798021299.702440,"level":"info","r":267,"file":"periodic.go","line":882,"msg":"T039 ended after 5m0.017769858s : 40624 calls. qps=135.4053128893917"}
+{"ts":1798021299.702508,"level":"info","r":255,"file":"periodic.go","line":882,"msg":"T027 ended after 5m0.017839311s : 42777 calls. qps=142.58152147965157"}
+{"ts":1798021299.702566,"level":"info","r":253,"file":"periodic.go","line":882,"msg":"T025 ended after 5m0.017896586s : 40843 calls. qps=136.1352121482272"}
+{"ts":1798021299.702616,"level":"info","r":269,"file":"periodic.go","line":882,"msg":"T041 ended after 5m0.017947292s : 41506 calls. qps=138.34505693622137"}
+{"ts":1798021299.702666,"level":"info","r":241,"file":"periodic.go","line":882,"msg":"T013 ended after 5m0.017996979s : 40391 calls. qps=134.62859030695816"}
+{"ts":1798021299.702798,"level":"info","r":262,"file":"periodic.go","line":882,"msg":"T034 ended after 5m0.018129061s : 41969 calls. qps=139.88821319349944"}
+{"ts":1798021299.703316,"level":"info","r":277,"file":"periodic.go","line":882,"msg":"T049 ended after 5m0.018645657s : 39534 calls. qps=131.77181009342243"}
+{"ts":1798021299.703391,"level":"info","r":254,"file":"periodic.go","line":882,"msg":"T026 ended after 5m0.01872208s : 40826 calls. qps=136.07817444510596"}
+{"ts":1798021299.703487,"level":"info","r":257,"file":"periodic.go","line":882,"msg":"T029 ended after 5m0.018818147s : 39937 calls. qps=133.11498340891436"}
+{"ts":1798021299.746411,"level":"info","r":222,"file":"periodic.go","line":882,"msg":"T010 ended after 5m0.061730634s : 40957 calls. qps=136.4952468729085"}
+{"ts":1798021299.746465,"level":"info","r":248,"file":"periodic.go","line":882,"msg":"T020 ended after 5m0.06179547s : 39273 calls. qps=130.88304007007946"}
+{"ts":1798021299.746493,"level":"info","r":274,"file":"periodic.go","line":882,"msg":"T046 ended after 5m0.061823933s : 40897 calls. qps=136.29524563955118"}
+{"ts":1798021299.747171,"level":"info","r":242,"file":"periodic.go","line":882,"msg":"T014 ended after 5m0.062499049s : 40656 calls. qps=135.4917729768054"}
+Ended after 5m0.062557565s : 2019597 calls. qps=6730.6
+{"ts":1798021299.747285,"level":"info","r":1,"file":"periodic.go","line":598,"msg":"Run ended","run":0,"elapsed":300062557565,"calls":2019597,"qps":6730.586502991169}
+Aggregated Function Time : count 2019597 avg 0.0074270466 +/- 0.0159 min 0.000147008 max 0.185196479 sum 14999.641
 # range, mid point, percentile, count
->= 9.375e-05 <= 0.001 , 0.000546875 , 50.36, 1392378
-> 0.001 <= 0.002 , 0.0015 , 74.79, 675287
-> 0.002 <= 0.003 , 0.0025 , 85.28, 290011
-> 0.003 <= 0.004 , 0.0035 , 88.86, 98917
-> 0.004 <= 0.005 , 0.0045 , 90.02, 32070
-> 0.005 <= 0.006 , 0.0055 , 90.29, 7459
-> 0.006 <= 0.007 , 0.0065 , 90.41, 3482
-> 0.007 <= 0.008 , 0.0075 , 90.50, 2277
-> 0.008 <= 0.009 , 0.0085 , 90.59, 2458
-> 0.009 <= 0.01 , 0.0095 , 90.69, 2923
-> 0.01 <= 0.011 , 0.0105 , 90.79, 2713
-> 0.011 <= 0.012 , 0.0115 , 90.84, 1380
-> 0.012 <= 0.014 , 0.013 , 90.91, 2062
-> 0.014 <= 0.016 , 0.015 , 91.00, 2436
-> 0.016 <= 0.018 , 0.017 , 91.11, 3014
-> 0.018 <= 0.02 , 0.019 , 91.22, 3085
-> 0.02 <= 0.025 , 0.0225 , 91.77, 15091
-> 0.025 <= 0.03 , 0.0275 , 92.65, 24325
-> 0.03 <= 0.035 , 0.0325 , 94.06, 38957
-> 0.035 <= 0.04 , 0.0375 , 94.66, 16624
-> 0.04 <= 0.045 , 0.0425 , 95.01, 9666
-> 0.045 <= 0.05 , 0.0475 , 95.71, 19291
-> 0.05 <= 0.06 , 0.055 , 97.91, 60931
-> 0.06 <= 0.07 , 0.065 , 98.47, 15578
-> 0.07 <= 0.08 , 0.075 , 99.28, 22165
-> 0.08 <= 0.09 , 0.085 , 99.99, 19857
-> 0.09 <= 0.1 , 0.095 , 100.00, 73
-> 0.1 <= 0.12 , 0.11 , 100.00, 40
-> 0.12 <= 0.14 , 0.13 , 100.00, 4
-> 0.14 <= 0.16 , 0.15 , 100.00, 2
+>= 0.000147008 <= 0.001 , 0.000573504 , 26.14, 527979
+> 0.001 <= 0.002 , 0.0015 , 48.97, 461102
+> 0.002 <= 0.003 , 0.0025 , 64.42, 311921
+> 0.003 <= 0.004 , 0.0035 , 73.99, 193347
+> 0.004 <= 0.005 , 0.0045 , 79.82, 117787
+> 0.005 <= 0.006 , 0.0055 , 83.22, 68581
+> 0.006 <= 0.007 , 0.0065 , 85.17, 39328
+> 0.007 <= 0.008 , 0.0075 , 86.33, 23408
+> 0.008 <= 0.009 , 0.0085 , 87.08, 15262
+> 0.009 <= 0.01 , 0.0095 , 87.61, 10749
+> 0.01 <= 0.011 , 0.0105 , 88.00, 7812
+> 0.011 <= 0.012 , 0.0115 , 88.31, 6209
+> 0.012 <= 0.014 , 0.013 , 88.78, 9425
+> 0.014 <= 0.016 , 0.015 , 89.10, 6607
+> 0.016 <= 0.018 , 0.017 , 89.40, 5925
+> 0.018 <= 0.02 , 0.019 , 89.72, 6538
+> 0.02 <= 0.025 , 0.0225 , 90.81, 22034
+> 0.025 <= 0.03 , 0.0275 , 91.67, 17391
+> 0.03 <= 0.035 , 0.0325 , 92.23, 11185
+> 0.035 <= 0.04 , 0.0375 , 93.18, 19343
+> 0.04 <= 0.045 , 0.0425 , 94.19, 20261
+> 0.045 <= 0.05 , 0.0475 , 95.09, 18254
+> 0.05 <= 0.06 , 0.055 , 96.67, 31930
+> 0.06 <= 0.07 , 0.065 , 98.24, 31622
+> 0.07 <= 0.08 , 0.075 , 99.07, 16901
+> 0.08 <= 0.09 , 0.085 , 99.98, 18210
+> 0.09 <= 0.1 , 0.095 , 99.99, 281
+> 0.1 <= 0.12 , 0.11 , 100.00, 159
+> 0.12 <= 0.14 , 0.13 , 100.00, 6
+> 0.14 <= 0.16 , 0.15 , 100.00, 17
 > 0.16 <= 0.18 , 0.17 , 100.00, 10
-> 0.18 <= 0.2 , 0.19 , 100.00, 13
-> 0.2 <= 0.25 , 0.225 , 100.00, 4
-> 0.25 <= 0.3 , 0.275 , 100.00, 7
-> 0.35 <= 0.384145 , 0.367072 , 100.00, 3
-# target 50% 0.000993438
-# target 90% 0.0049835
-# target 99% 0.0765563
+> 0.18 <= 0.185196 , 0.182598 , 100.00, 13
+# target 50% 0.00206642
+# target 90% 0.0212838
+# target 99% 0.0791125
 Error cases : no data
 # Socket and IP used for each connection:
-[0] 349 socket used, resolved to 10.101.150.222:5000, connection timing : count 349 avg 7.6379897e-05 +/- 5.299e-05 min 1.6625e-05 max 0.000413583 sum 0.026656584
-[1] 343 socket used, resolved to 10.101.150.222:5000, connection timing : count 343 avg 8.1507659e-05 +/- 8.637e-05 min 2.4375e-05 max 0.001170208 sum 0.027957127
-[2] 412 socket used, resolved to 10.101.150.222:5000, connection timing : count 412 avg 7.8789352e-05 +/- 7.293e-05 min 2.2875e-05 max 0.001180792 sum 0.032461213
-[3] 349 socket used, resolved to 10.101.150.222:5000, connection timing : count 349 avg 7.7659261e-05 +/- 4.991e-05 min 2.3291e-05 max 0.000398167 sum 0.027103082
-[4] 339 socket used, resolved to 10.101.150.222:5000, connection timing : count 339 avg 7.6650693e-05 +/- 5.682e-05 min 2.2625e-05 max 0.000499459 sum 0.025984585
-[5] 374 socket used, resolved to 10.101.150.222:5000, connection timing : count 374 avg 7.5170337e-05 +/- 5.32e-05 min 2.2875e-05 max 0.000562875 sum 0.028113706
-[6] 377 socket used, resolved to 10.101.150.222:5000, connection timing : count 377 avg 7.4561095e-05 +/- 5.159e-05 min 1.6834e-05 max 0.000538958 sum 0.028109533
-[7] 363 socket used, resolved to 10.101.150.222:5000, connection timing : count 363 avg 8.1874091e-05 +/- 7.441e-05 min 2.0625e-05 max 0.000884666 sum 0.029720295
-[8] 387 socket used, resolved to 10.101.150.222:5000, connection timing : count 387 avg 8.1921178e-05 +/- 8.213e-05 min 2.5416e-05 max 0.001288333 sum 0.031703496
-[9] 381 socket used, resolved to 10.101.150.222:5000, connection timing : count 381 avg 7.5007887e-05 +/- 5.566e-05 min 1.9167e-05 max 0.000530583 sum 0.028578005
-[10] 380 socket used, resolved to 10.101.150.222:5000, connection timing : count 380 avg 7.3571697e-05 +/- 5.035e-05 min 2.15e-05 max 0.000469791 sum 0.027957245
-[11] 355 socket used, resolved to 10.101.150.222:5000, connection timing : count 355 avg 8.252631e-05 +/- 7.38e-05 min 1.8959e-05 max 0.000548542 sum 0.02929684
-[12] 389 socket used, resolved to 10.101.150.222:5000, connection timing : count 389 avg 7.4544237e-05 +/- 4.968e-05 min 1.9042e-05 max 0.000385667 sum 0.028997708
-[13] 391 socket used, resolved to 10.101.150.222:5000, connection timing : count 391 avg 8.4002353e-05 +/- 6.675e-05 min 2.225e-05 max 0.000654458 sum 0.03284492
-[14] 358 socket used, resolved to 10.101.150.222:5000, connection timing : count 358 avg 7.8280346e-05 +/- 5.641e-05 min 1.65e-05 max 0.0005525 sum 0.028024364
-[15] 377 socket used, resolved to 10.101.150.222:5000, connection timing : count 377 avg 7.6233085e-05 +/- 4.79e-05 min 2.1959e-05 max 0.000392416 sum 0.028739873
-[16] 369 socket used, resolved to 10.101.150.222:5000, connection timing : count 369 avg 7.9393515e-05 +/- 6.267e-05 min 1.8708e-05 max 0.00070625 sum 0.029296207
-[17] 353 socket used, resolved to 10.101.150.222:5000, connection timing : count 353 avg 8.2920926e-05 +/- 6.649e-05 min 1.9917e-05 max 0.000906625 sum 0.029271087
-[18] 345 socket used, resolved to 10.101.150.222:5000, connection timing : count 345 avg 7.8639104e-05 +/- 6.482e-05 min 2.25e-05 max 0.000942208 sum 0.027130491
-[19] 343 socket used, resolved to 10.101.150.222:5000, connection timing : count 343 avg 7.5000373e-05 +/- 4.13e-05 min 2.5125e-05 max 0.0003105 sum 0.025725128
-[20] 377 socket used, resolved to 10.101.150.222:5000, connection timing : count 377 avg 7.8345719e-05 +/- 6.367e-05 min 2.2292e-05 max 0.000706834 sum 0.029536336
-[21] 379 socket used, resolved to 10.101.150.222:5000, connection timing : count 379 avg 8.0816615e-05 +/- 7.026e-05 min 2.4916e-05 max 0.000729458 sum 0.030629497
-[22] 373 socket used, resolved to 10.101.150.222:5000, connection timing : count 373 avg 7.3754137e-05 +/- 4.769e-05 min 2.2208e-05 max 0.000582333 sum 0.027510293
-[23] 385 socket used, resolved to 10.101.150.222:5000, connection timing : count 385 avg 7.8064171e-05 +/- 5.781e-05 min 2.1e-05 max 0.000643041 sum 0.030054706
-[24] 371 socket used, resolved to 10.101.150.222:5000, connection timing : count 371 avg 7.6157038e-05 +/- 4.863e-05 min 2.0334e-05 max 0.000343542 sum 0.028254261
-[25] 353 socket used, resolved to 10.101.150.222:5000, connection timing : count 353 avg 6.9686346e-05 +/- 4.511e-05 min 2.0916e-05 max 0.000557 sum 0.02459928
-[26] 355 socket used, resolved to 10.101.150.222:5000, connection timing : count 355 avg 7.8769166e-05 +/- 6.405e-05 min 2.5209e-05 max 0.000563709 sum 0.027963054
-[27] 362 socket used, resolved to 10.101.150.222:5000, connection timing : count 362 avg 8.0574583e-05 +/- 7.848e-05 min 2.0666e-05 max 0.001202625 sum 0.029167999
-[28] 348 socket used, resolved to 10.101.150.222:5000, connection timing : count 348 avg 7.4530632e-05 +/- 5.075e-05 min 2.2542e-05 max 0.000512291 sum 0.02593666
-[29] 349 socket used, resolved to 10.101.150.222:5000, connection timing : count 349 avg 7.8385745e-05 +/- 5.702e-05 min 1.9375e-05 max 0.000534584 sum 0.027356625
-[30] 384 socket used, resolved to 10.101.150.222:5000, connection timing : count 384 avg 8.3131607e-05 +/- 6.943e-05 min 1.9709e-05 max 0.0006865 sum 0.031922537
-[31] 367 socket used, resolved to 10.101.150.222:5000, connection timing : count 367 avg 7.8126406e-05 +/- 6.044e-05 min 2.3834e-05 max 0.000610458 sum 0.028672391
-[32] 377 socket used, resolved to 10.101.150.222:5000, connection timing : count 377 avg 7.464156e-05 +/- 5.966e-05 min 2.0833e-05 max 0.000544625 sum 0.028139868
-[33] 393 socket used, resolved to 10.101.150.222:5000, connection timing : count 393 avg 7.9549824e-05 +/- 7.188e-05 min 2.1208e-05 max 0.000824 sum 0.031263081
-[34] 352 socket used, resolved to 10.101.150.222:5000, connection timing : count 352 avg 7.2675185e-05 +/- 4.989e-05 min 1.675e-05 max 0.000507833 sum 0.025581665
-[35] 409 socket used, resolved to 10.101.150.222:5000, connection timing : count 409 avg 7.109198e-05 +/- 3.845e-05 min 1.8708e-05 max 0.000282625 sum 0.02907662
-[36] 380 socket used, resolved to 10.101.150.222:5000, connection timing : count 380 avg 8.2768084e-05 +/- 7.37e-05 min 2.1333e-05 max 0.000841125 sum 0.031451872
-[37] 395 socket used, resolved to 10.101.150.222:5000, connection timing : count 395 avg 7.7580172e-05 +/- 5.545e-05 min 2.1875e-05 max 0.000466458 sum 0.030644168
-[38] 369 socket used, resolved to 10.101.150.222:5000, connection timing : count 369 avg 8.3493789e-05 +/- 6.644e-05 min 1.9458e-05 max 0.000686375 sum 0.030809208
-[39] 354 socket used, resolved to 10.101.150.222:5000, connection timing : count 354 avg 7.7234935e-05 +/- 5.821e-05 min 1.9708e-05 max 0.000524084 sum 0.027341167
-[40] 366 socket used, resolved to 10.101.150.222:5000, connection timing : count 366 avg 7.5786795e-05 +/- 6.002e-05 min 2.3542e-05 max 0.00072175 sum 0.027737967
-[41] 379 socket used, resolved to 10.101.150.222:5000, connection timing : count 379 avg 7.4144135e-05 +/- 4.612e-05 min 1.9542e-05 max 0.000343792 sum 0.028100627
-[42] 395 socket used, resolved to 10.101.150.222:5000, connection timing : count 395 avg 7.6200423e-05 +/- 5.249e-05 min 2.35e-05 max 0.000546208 sum 0.030099167
-[43] 357 socket used, resolved to 10.101.150.222:5000, connection timing : count 357 avg 8.0935218e-05 +/- 0.000102 min 1.9166e-05 max 0.001617667 sum 0.028893873
-[44] 354 socket used, resolved to 10.101.150.222:5000, connection timing : count 354 avg 7.825328e-05 +/- 6.553e-05 min 1.7542e-05 max 0.000757959 sum 0.027701661
-[45] 371 socket used, resolved to 10.101.150.222:5000, connection timing : count 371 avg 7.5576903e-05 +/- 5.669e-05 min 1.8e-05 max 0.000508542 sum 0.028039031
-[46] 359 socket used, resolved to 10.101.150.222:5000, connection timing : count 359 avg 9.0324819e-05 +/- 0.0001934 min 1.8084e-05 max 0.003529709 sum 0.03242661
-[47] 353 socket used, resolved to 10.101.150.222:5000, connection timing : count 353 avg 7.5486487e-05 +/- 5.524e-05 min 1.7083e-05 max 0.000545542 sum 0.02664673
-[48] 380 socket used, resolved to 10.101.150.222:5000, connection timing : count 380 avg 7.8929642e-05 +/- 5.934e-05 min 1.9083e-05 max 0.000726666 sum 0.029993264
-[49] 379 socket used, resolved to 10.101.150.222:5000, connection timing : count 379 avg 7.7461641e-05 +/- 5.919e-05 min 2.1458e-05 max 0.0005765 sum 0.029357962
-Connection time histogram (s) : count 18459 avg 7.7933781e-05 +/- 6.676e-05 min 1.65e-05 max 0.003529709 sum 1.43857967
+[0] 258 socket used, resolved to 10.107.45.236:5000, connection timing : count 258 avg 0.0004860107 +/- 0.0006874 min 7.5042e-05 max 0.004873449 sum 0.12539076
+[1] 257 socket used, resolved to 10.107.45.236:5000, connection timing : count 257 avg 0.00046687804 +/- 0.0007779 min 6.2282e-05 max 0.00839741 sum 0.119987656
+[2] 278 socket used, resolved to 10.107.45.236:5000, connection timing : count 278 avg 0.00045848596 +/- 0.000639 min 6.3905e-05 max 0.006644212 sum 0.127459098
+[3] 272 socket used, resolved to 10.107.45.236:5000, connection timing : count 272 avg 0.00058838235 +/- 0.0009948 min 7.444e-05 max 0.008506227 sum 0.16004
+[4] 285 socket used, resolved to 10.107.45.236:5000, connection timing : count 285 avg 0.00046531348 +/- 0.0005725 min 7.5532e-05 max 0.005317462 sum 0.132614342
+[5] 285 socket used, resolved to 10.107.45.236:5000, connection timing : count 285 avg 0.00046746895 +/- 0.0006334 min 5.5642e-05 max 0.006196313 sum 0.133228652
+[6] 269 socket used, resolved to 10.107.45.236:5000, connection timing : count 269 avg 0.00047909913 +/- 0.0007333 min 6.749e-05 max 0.007573607 sum 0.128877666
+[7] 289 socket used, resolved to 10.107.45.236:5000, connection timing : count 289 avg 0.00045094576 +/- 0.0005516 min 8.2693e-05 max 0.004948523 sum 0.130323326
+[8] 258 socket used, resolved to 10.107.45.236:5000, connection timing : count 258 avg 0.00048917207 +/- 0.0006671 min 6.1661e-05 max 0.006015404 sum 0.126206393
+[9] 263 socket used, resolved to 10.107.45.236:5000, connection timing : count 263 avg 0.00055709463 +/- 0.0009045 min 8.141e-05 max 0.010893259 sum 0.146515887
+[10] 274 socket used, resolved to 10.107.45.236:5000, connection timing : count 274 avg 0.00047784444 +/- 0.0006751 min 6.5206e-05 max 0.005324196 sum 0.130929376
+[11] 276 socket used, resolved to 10.107.45.236:5000, connection timing : count 276 avg 0.00037336939 +/- 0.0004954 min 7.7835e-05 max 0.005198324 sum 0.103049953
+[12] 274 socket used, resolved to 10.107.45.236:5000, connection timing : count 274 avg 0.00042802643 +/- 0.0005291 min 7.0414e-05 max 0.003890455 sum 0.117279241
+[13] 274 socket used, resolved to 10.107.45.236:5000, connection timing : count 274 avg 0.00058001514 +/- 0.0008309 min 7.3449e-05 max 0.006156456 sum 0.158924148
+[14] 269 socket used, resolved to 10.107.45.236:5000, connection timing : count 269 avg 0.00048489279 +/- 0.0006873 min 7.2677e-05 max 0.007648056 sum 0.130436161
+[15] 255 socket used, resolved to 10.107.45.236:5000, connection timing : count 255 avg 0.00045012137 +/- 0.0005795 min 5.368e-05 max 0.005305354 sum 0.11478095
+[16] 275 socket used, resolved to 10.107.45.236:5000, connection timing : count 275 avg 0.00058749411 +/- 0.001073 min 6.2132e-05 max 0.010295291 sum 0.16156088
+[17] 264 socket used, resolved to 10.107.45.236:5000, connection timing : count 264 avg 0.00046851884 +/- 0.000662 min 5.9779e-05 max 0.005866269 sum 0.123688973
+[18] 252 socket used, resolved to 10.107.45.236:5000, connection timing : count 252 avg 0.00045472169 +/- 0.0006278 min 6.4976e-05 max 0.00448472 sum 0.114589866
+[19] 275 socket used, resolved to 10.107.45.236:5000, connection timing : count 275 avg 0.00048474993 +/- 0.0008393 min 8.5683e-05 max 0.008671277 sum 0.13330623
+[20] 266 socket used, resolved to 10.107.45.236:5000, connection timing : count 266 avg 0.00050538877 +/- 0.001036 min 8.681e-05 max 0.013243072 sum 0.134433413
+[21] 259 socket used, resolved to 10.107.45.236:5000, connection timing : count 259 avg 0.00053734739 +/- 0.0006785 min 7.7475e-05 max 0.004752023 sum 0.139172973
+[22] 270 socket used, resolved to 10.107.45.236:5000, connection timing : count 270 avg 0.00052755009 +/- 0.0006725 min 7.8276e-05 max 0.004682951 sum 0.142438523
+[23] 261 socket used, resolved to 10.107.45.236:5000, connection timing : count 261 avg 0.00058984718 +/- 0.0008626 min 7.6713e-05 max 0.008542171 sum 0.153950114
+[24] 281 socket used, resolved to 10.107.45.236:5000, connection timing : count 281 avg 0.00043752382 +/- 0.000552 min 7.3439e-05 max 0.004877945 sum 0.122944193
+[25] 272 socket used, resolved to 10.107.45.236:5000, connection timing : count 272 avg 0.00051234613 +/- 0.0007641 min 6.9794e-05 max 0.006777405 sum 0.139358148
+[26] 275 socket used, resolved to 10.107.45.236:5000, connection timing : count 275 avg 0.00055402571 +/- 0.001015 min 6.9363e-05 max 0.009515258 sum 0.152357069
+[27] 282 socket used, resolved to 10.107.45.236:5000, connection timing : count 282 avg 0.00054492158 +/- 0.0008266 min 6.8111e-05 max 0.006481233 sum 0.153667886
+[28] 265 socket used, resolved to 10.107.45.236:5000, connection timing : count 265 avg 0.00053298936 +/- 0.0009938 min 7.37e-05 max 0.007832056 sum 0.141242181
+[29] 269 socket used, resolved to 10.107.45.236:5000, connection timing : count 269 avg 0.00046476632 +/- 0.000617 min 7.2137e-05 max 0.005060435 sum 0.12502214
+[30] 266 socket used, resolved to 10.107.45.236:5000, connection timing : count 266 avg 0.00051781179 +/- 0.0007964 min 8.4526e-05 max 0.009510062 sum 0.137737937
+[31] 258 socket used, resolved to 10.107.45.236:5000, connection timing : count 258 avg 0.00044102133 +/- 0.0006351 min 8.094e-05 max 0.005274951 sum 0.113783502
+[32] 259 socket used, resolved to 10.107.45.236:5000, connection timing : count 259 avg 0.0004425708 +/- 0.000635 min 7.1366e-05 max 0.005303879 sum 0.114625837
+[33] 285 socket used, resolved to 10.107.45.236:5000, connection timing : count 285 avg 0.0004935376 +/- 0.0007355 min 7.1125e-05 max 0.0058501 sum 0.140658215
+[34] 281 socket used, resolved to 10.107.45.236:5000, connection timing : count 281 avg 0.00049692127 +/- 0.0009045 min 6.4576e-05 max 0.010681378 sum 0.139634877
+[35] 276 socket used, resolved to 10.107.45.236:5000, connection timing : count 276 avg 0.00054187514 +/- 0.0008296 min 6.6008e-05 max 0.006355859 sum 0.149557539
+[36] 259 socket used, resolved to 10.107.45.236:5000, connection timing : count 259 avg 0.00054088789 +/- 0.0008143 min 5.7015e-05 max 0.005510248 sum 0.140089963
+[37] 280 socket used, resolved to 10.107.45.236:5000, connection timing : count 280 avg 0.00049361527 +/- 0.0007542 min 5.8236e-05 max 0.006534864 sum 0.138212276
+[38] 269 socket used, resolved to 10.107.45.236:5000, connection timing : count 269 avg 0.00042341261 +/- 0.0005967 min 7.7685e-05 max 0.005284332 sum 0.113897993
+[39] 272 socket used, resolved to 10.107.45.236:5000, connection timing : count 272 avg 0.00045997811 +/- 0.0007447 min 8.2762e-05 max 0.007834773 sum 0.125114047
+[40] 267 socket used, resolved to 10.107.45.236:5000, connection timing : count 267 avg 0.00051879333 +/- 0.0009165 min 7.4481e-05 max 0.008499011 sum 0.138517818
+[41] 275 socket used, resolved to 10.107.45.236:5000, connection timing : count 275 avg 0.00043226578 +/- 0.0005817 min 7.2367e-05 max 0.005907585 sum 0.11887309
+[42] 258 socket used, resolved to 10.107.45.236:5000, connection timing : count 258 avg 0.00055086973 +/- 0.0007896 min 6.8407e-05 max 0.004971116 sum 0.14212439
+[43] 282 socket used, resolved to 10.107.45.236:5000, connection timing : count 282 avg 0.00046698746 +/- 0.0005721 min 7.0765e-05 max 0.004723001 sum 0.131690463
+[44] 266 socket used, resolved to 10.107.45.236:5000, connection timing : count 266 avg 0.00044905377 +/- 0.0005878 min 8.0049e-05 max 0.003987447 sum 0.119448304
+[45] 275 socket used, resolved to 10.107.45.236:5000, connection timing : count 275 avg 0.00049862921 +/- 0.0008329 min 5.6914e-05 max 0.009423643 sum 0.137123032
+[46] 266 socket used, resolved to 10.107.45.236:5000, connection timing : count 266 avg 0.00049301068 +/- 0.0006451 min 7.8206e-05 max 0.004410186 sum 0.131140842
+[47] 248 socket used, resolved to 10.107.45.236:5000, connection timing : count 248 avg 0.00051903163 +/- 0.0006955 min 5.5852e-05 max 0.005123258 sum 0.128719845
+[48] 271 socket used, resolved to 10.107.45.236:5000, connection timing : count 271 avg 0.00047928706 +/- 0.0006599 min 8.4004e-05 max 0.004309707 sum 0.129886792
+[49] 261 socket used, resolved to 10.107.45.236:5000, connection timing : count 261 avg 0.00048348609 +/- 0.0007567 min 6.739e-05 max 0.007859479 sum 0.12618987
+Connection time histogram (s) : count 13476 avg 0.00049278739 +/- 0.0007481 min 5.368e-05 max 0.013243072 sum 6.64080283
 # range, mid point, percentile, count
->= 1.65e-05 <= 0.001 , 0.00050825 , 99.97, 18453
-> 0.001 <= 0.002 , 0.0015 , 99.99, 5
-> 0.003 <= 0.00352971 , 0.00326485 , 100.00, 1
-# target 50% 0.000508383
-# target 90% 0.000901932
-# target 99% 0.000990481
-Sockets used: 18459 (for perfect keepalive, would be 50)
+>= 5.368e-05 <= 0.001 , 0.00052684 , 88.28, 11896
+> 0.001 <= 0.002 , 0.0015 , 96.07, 1050
+> 0.002 <= 0.003 , 0.0025 , 98.35, 307
+> 0.003 <= 0.004 , 0.0035 , 99.15, 109
+> 0.004 <= 0.005 , 0.0045 , 99.53, 50
+> 0.005 <= 0.006 , 0.0055 , 99.74, 29
+> 0.006 <= 0.007 , 0.0065 , 99.84, 14
+> 0.007 <= 0.008 , 0.0075 , 99.91, 9
+> 0.008 <= 0.009 , 0.0085 , 99.95, 5
+> 0.009 <= 0.01 , 0.0095 , 99.97, 3
+> 0.01 <= 0.011 , 0.0105 , 99.99, 3
+> 0.012 <= 0.0132431 , 0.0126215 , 100.00, 1
+# target 50% 0.00058965
+# target 90% 0.00122133
+# target 99% 0.00380954
+Sockets used: 13476 (for perfect keepalive, would be 50)
 Uniform: false, Jitter: false, Catchup allowed: true
 IP addresses distribution:
-10.101.150.222:5000: 18459
-Code 200 : 2764593 (100.0 %)
-Response Header Sizes : count 2764593 avg 158 +/- 0 min 158 max 158 sum 436805694
-Response Body/Total Sizes : count 2764593 avg 236.99999 +/- 0.005954 min 230 max 237 sum 655208527
-All done 2764593 calls (plus 50 warmup) 5.426 ms avg, 9214.7 qps
-Successfully wrote 8061 bytes of Json data to stdout
+10.107.45.236:5000: 13476
+Code 200 : 2019597 (100.0 %)
+Response Header Sizes : count 2019597 avg 158 +/- 0 min 158 max 158 sum 319096326
+Response Body/Total Sizes : count 2019597 avg 236.99999 +/- 0.008532 min 230 max 237 sum 478644468
+All done 2019597 calls (plus 50 warmup) 7.427 ms avg, 6730.6 qps
+Successfully wrote 8829 bytes of Json data to stdout
 {
   "RunType": "HTTP",
-  "Labels": "flask-service:5000/ , flask-load-c2js9",
-  "StartTime": "2026-12-22T07:06:18.356429461Z",
+  "Labels": "flask-service:5000/ , flask-load-z65x7",
+  "StartTime": "2026-12-23T10:16:39.684667954Z",
   "RequestedQPS": "max",
   "RequestedDuration": "5m0s",
-  "ActualQPS": 9214.737403528103,
-  "ActualDuration": 300018641762,
+  "ActualQPS": 6730.586502991169,
+  "ActualDuration": 300062557565,
   "NumThreads": 50,
   "Version": "1.75.1",
   "DurationHistogram": {
-    "Count": 2764593,
-    "Min": 0.00009375,
-    "Max": 0.38414475,
-    "Sum": 14999.653202621977,
-    "Avg": 0.005425628004781166,
-    "StdDev": 0.014630390564038928,
+    "Count": 2019597,
+    "Min": 0.000147008,
+    "Max": 0.185196479,
+    "Sum": 14999.640988797,
+    "Avg": 0.007427046578499077,
+    "StdDev": 0.01589961999833097,
     "Data": [
       {
-        "Start": 0.00009375,
+        "Start": 0.000147008,
         "End": 0.001,
-        "Percent": 50.36466488918984,
-        "Count": 1392378
+        "Percent": 26.142789873425244,
+        "Count": 527979
       },
       {
         "Start": 0.001,
         "End": 0.002,
-        "Percent": 74.79093667675495,
-        "Count": 675287
+        "Percent": 48.974176531258465,
+        "Count": 461102
       },
       {
         "Start": 0.002,
         "End": 0.003,
-        "Percent": 85.2811245633625,
-        "Count": 290011
+        "Percent": 64.4188914917184,
+        "Count": 311921
       },
       {
         "Start": 0.003,
         "End": 0.004,
-        "Percent": 88.8591195883083,
-        "Count": 98917
+        "Percent": 73.99243512443324,
+        "Count": 193347
       },
       {
         "Start": 0.004,
         "End": 0.005,
-        "Percent": 90.01914567533088,
-        "Count": 32070
+        "Percent": 79.82463828179583,
+        "Count": 117787
       },
       {
         "Start": 0.005,
         "End": 0.006,
-        "Percent": 90.28895030841791,
-        "Count": 7459
+        "Percent": 83.22041476591617,
+        "Count": 68581
       },
       {
         "Start": 0.006,
         "End": 0.007,
-        "Percent": 90.41490013177346,
-        "Count": 3482
+        "Percent": 85.16773395880465,
+        "Count": 39328
       },
       {
         "Start": 0.007,
         "End": 0.008,
-        "Percent": 90.49726306910276,
-        "Count": 2277
+        "Percent": 86.32677707483225,
+        "Count": 23408
       },
       {
         "Start": 0.008,
         "End": 0.009000000000000001,
-        "Percent": 90.5861730822584,
-        "Count": 2458
+        "Percent": 87.08247239424499,
+        "Count": 15262
       },
       {
         "Start": 0.009000000000000001,
         "End": 0.01,
-        "Percent": 90.69190293110053,
-        "Count": 2923
+        "Percent": 87.61470729061293,
+        "Count": 10749
       },
       {
         "Start": 0.01,
         "End": 0.011,
-        "Percent": 90.7900367251165,
-        "Count": 2713
+        "Percent": 88.00151713435898,
+        "Count": 7812
       },
       {
         "Start": 0.011,
         "End": 0.012,
-        "Percent": 90.83995365683123,
-        "Count": 1380
+        "Percent": 88.30895470730051,
+        "Count": 6209
       },
       {
         "Start": 0.012,
         "End": 0.014,
-        "Percent": 90.91453968088612,
-        "Count": 2062
+        "Percent": 88.77563197014058,
+        "Count": 9425
       },
       {
         "Start": 0.014,
         "End": 0.016,
-        "Percent": 91.0026539168695,
-        "Count": 2436
+        "Percent": 89.10277644500363,
+        "Count": 6607
       },
       {
         "Start": 0.016,
         "End": 0.018000000000000002,
-        "Percent": 91.11167538946962,
-        "Count": 3014
+        "Percent": 89.39615180652378,
+        "Count": 5925
       },
       {
         "Start": 0.018000000000000002,
         "End": 0.02,
-        "Percent": 91.22326505203479,
-        "Count": 3085
+        "Percent": 89.71987975818938,
+        "Count": 6538
       },
       {
         "Start": 0.02,
         "End": 0.025,
-        "Percent": 91.76913202051803,
-        "Count": 15091
+        "Percent": 90.81088949924168,
+        "Count": 22034
       },
       {
         "Start": 0.025,
         "End": 0.03,
-        "Percent": 92.64900837121414,
-        "Count": 24325
+        "Percent": 91.67200188948587,
+        "Count": 17391
       },
       {
         "Start": 0.03,
         "End": 0.035,
-        "Percent": 94.0581488848449,
-        "Count": 38957
+        "Percent": 92.22582525127538,
+        "Count": 11185
       },
       {
         "Start": 0.035,
         "End": 0.04,
-        "Percent": 94.65946705355906,
-        "Count": 16624
+        "Percent": 93.18359058762714,
+        "Count": 19343
       },
       {
         "Start": 0.04,
         "End": 0.045,
-        "Percent": 95.00910260570001,
-        "Count": 9666
+        "Percent": 94.18681053695366,
+        "Count": 20261
       },
       {
         "Start": 0.045,
         "End": 0.05,
-        "Percent": 95.70689067070631,
-        "Count": 19291
+        "Percent": 95.09065422458045,
+        "Count": 18254
       },
       {
         "Start": 0.05,
         "End": 0.06,
-        "Percent": 97.91086789266991,
-        "Count": 60931
+        "Percent": 96.67166271290758,
+        "Count": 31930
       },
       {
         "Start": 0.06,
         "End": 0.07,
-        "Percent": 98.47435047401191,
-        "Count": 15578
+        "Percent": 98.23742063391855,
+        "Count": 31622
       },
       {
         "Start": 0.07,
         "End": 0.08,
-        "Percent": 99.27609597506758,
-        "Count": 22165
+        "Percent": 99.07427075797796,
+        "Count": 16901
       },
       {
         "Start": 0.08,
         "End": 0.09,
-        "Percent": 99.99435721641485,
-        "Count": 19857
+        "Percent": 99.975935793131,
+        "Count": 18210
       },
       {
         "Start": 0.09,
         "End": 0.1,
-        "Percent": 99.99699774975919,
-        "Count": 73
+        "Percent": 99.98984946006554,
+        "Count": 281
       },
       {
         "Start": 0.1,
         "End": 0.12,
-        "Percent": 99.99844461734511,
-        "Count": 40
+        "Percent": 99.99772231786837,
+        "Count": 159
       },
       {
         "Start": 0.12,
         "End": 0.14,
-        "Percent": 99.99858930410372,
-        "Count": 4
+        "Percent": 99.99801940684206,
+        "Count": 6
       },
       {
         "Start": 0.14,
         "End": 0.16,
-        "Percent": 99.998661647483,
-        "Count": 2
+        "Percent": 99.99886115893419,
+        "Count": 17
       },
       {
         "Start": 0.16,
         "End": 0.18,
-        "Percent": 99.9990233643795,
+        "Percent": 99.99935630722366,
         "Count": 10
       },
       {
         "Start": 0.18,
-        "End": 0.2,
-        "Percent": 99.99949359634492,
-        "Count": 13
-      },
-      {
-        "Start": 0.2,
-        "End": 0.25,
-        "Percent": 99.99963828310352,
-        "Count": 4
-      },
-      {
-        "Start": 0.25,
-        "End": 0.3,
-        "Percent": 99.99989148493106,
-        "Count": 7
-      },
-      {
-        "Start": 0.35000000000000003,
-        "End": 0.38414475,
+        "End": 0.185196479,
         "Percent": 100,
-        "Count": 3
+        "Count": 13
       }
     ],
     "Percentiles": [
       {
         "Percentile": 50,
-        "Value": 0.0009934383005644305
+        "Value": 0.0020664190612366593
       },
       {
         "Percentile": 90,
-        "Value": 0.00498349547864047
+        "Value": 0.021283765998003093
       },
       {
         "Percentile": 99,
-        "Value": 0.07655631400857206
+        "Value": 0.07911249630199393
       }
     ]
   },
@@ -422,12 +410,12 @@ Successfully wrote 8061 bytes of Json data to stdout
   "NoCatchUp": false,
   "RunID": 0,
   "AccessLoggerInfo": "",
-  "ID": "2026-12-22-070618_flask_service_5000_flask_load_c2js9",
+  "ID": "2026-12-23-101639_flask_service_5000_flask_load_z65x7",
   "RetCodes": {
-    "200": 2764593
+    "200": 2019597
   },
   "IPCountMap": {
-    "10.101.150.222:5000": 18459
+    "10.107.45.236:5000": 13476
   },
   "Insecure": false,
   "MTLS": false,
@@ -460,26 +448,26 @@ Successfully wrote 8061 bytes of Json data to stdout
   "Offset": 0,
   "Resolution": 0.001,
   "Sizes": {
-    "Count": 2764593,
+    "Count": 2019597,
     "Min": 230,
     "Max": 237,
-    "Sum": 655208527,
-    "Avg": 236.99999493596346,
-    "StdDev": 0.005953841007216413,
+    "Sum": 478644468,
+    "Avg": 236.99998960188591,
+    "StdDev": 0.008531511752279241,
     "Data": [
       {
         "Start": 230,
         "End": 237,
         "Percent": 100,
-        "Count": 2764593
+        "Count": 2019597
       }
     ]
   },
   "HeaderSizes": {
-    "Count": 2764593,
+    "Count": 2019597,
     "Min": 158,
     "Max": 158,
-    "Sum": 436805694,
+    "Sum": 319096326,
     "Avg": 158,
     "StdDev": 0,
     "Data": [
@@ -487,86 +475,140 @@ Successfully wrote 8061 bytes of Json data to stdout
         "Start": 158,
         "End": 158,
         "Percent": 100,
-        "Count": 2764593
+        "Count": 2019597
       }
     ]
   },
   "Sockets": [
-    349,
-    343,
-    412,
-    349,
-    339,
-    374,
-    377,
-    363,
-    387,
-    381,
-    380,
-    355,
-    389,
-    391,
-    358,
-    377,
-    369,
-    353,
-    345,
-    343,
-    377,
-    379,
-    373,
-    385,
-    371,
-    353,
-    355,
-    362,
-    348,
-    349,
-    384,
-    367,
-    377,
-    393,
-    352,
-    409,
-    380,
-    395,
-    369,
-    354,
-    366,
-    379,
-    395,
-    357,
-    354,
-    371,
-    359,
-    353,
-    380,
-    379
+    258,
+    257,
+    278,
+    272,
+    285,
+    285,
+    269,
+    289,
+    258,
+    263,
+    274,
+    276,
+    274,
+    274,
+    269,
+    255,
+    275,
+    264,
+    252,
+    275,
+    266,
+    259,
+    270,
+    261,
+    281,
+    272,
+    275,
+    282,
+    265,
+    269,
+    266,
+    258,
+    259,
+    285,
+    281,
+    276,
+    259,
+    280,
+    269,
+    272,
+    267,
+    275,
+    258,
+    282,
+    266,
+    275,
+    266,
+    248,
+    271,
+    261
   ],
-  "SocketCount": 18459,
+  "SocketCount": 13476,
   "ConnectionStats": {
-    "Count": 18459,
-    "Min": 0.0000165,
-    "Max": 0.003529709,
-    "Sum": 1.438579669,
-    "Avg": 0.00007793378129909529,
-    "StdDev": 0.00006675741138980196,
+    "Count": 13476,
+    "Min": 0.00005368,
+    "Max": 0.013243072,
+    "Sum": 6.64080283,
+    "Avg": 0.0004927873872068863,
+    "StdDev": 0.0007481455345733387,
     "Data": [
       {
-        "Start": 0.0000165,
+        "Start": 0.00005368,
         "End": 0.001,
-        "Percent": 99.96749553063546,
-        "Count": 18453
+        "Percent": 88.27545265657466,
+        "Count": 11896
       },
       {
         "Start": 0.001,
         "End": 0.002,
-        "Percent": 99.99458258843924,
-        "Count": 5
+        "Percent": 96.06708222024339,
+        "Count": 1050
+      },
+      {
+        "Start": 0.002,
+        "End": 0.003,
+        "Percent": 98.34520629266845,
+        "Count": 307
       },
       {
         "Start": 0.003,
-        "End": 0.003529709,
+        "End": 0.004,
+        "Percent": 99.15405164737311,
+        "Count": 109
+      },
+      {
+        "Start": 0.004,
+        "End": 0.005,
+        "Percent": 99.52508162659542,
+        "Count": 50
+      },
+      {
+        "Start": 0.005,
+        "End": 0.006,
+        "Percent": 99.74027901454437,
+        "Count": 29
+      },
+      {
+        "Start": 0.006,
+        "End": 0.007,
+        "Percent": 99.84416740872662,
+        "Count": 14
+      },
+      {
+        "Start": 0.007,
+        "End": 0.008,
+        "Percent": 99.91095280498665,
+        "Count": 9
+      },
+      {
+        "Start": 0.008,
+        "End": 0.009000000000000001,
+        "Percent": 99.94805580290887,
+        "Count": 5
+      },
+      {
+        "Start": 0.009000000000000001,
+        "End": 0.01,
+        "Percent": 99.97031760166222,
+        "Count": 3
+      },
+      {
+        "Start": 0.01,
+        "End": 0.011,
+        "Percent": 99.99257940041555,
+        "Count": 3
+      },
+      {
+        "Start": 0.012,
+        "End": 0.013243072,
         "Percent": 100,
         "Count": 1
       }
@@ -574,15 +616,15 @@ Successfully wrote 8061 bytes of Json data to stdout
     "Percentiles": [
       {
         "Percentile": 50,
-        "Value": 0.000508383251138088
+        "Value": 0.000589649553593947
       },
       {
         "Percentile": 90,
-        "Value": 0.0009019324924127466
+        "Value": 0.001221333333333333
       },
       {
         "Percentile": 99,
-        "Value": 0.0009904810716995448
+        "Value": 0.0038095412844036678
       }
     ]
   },

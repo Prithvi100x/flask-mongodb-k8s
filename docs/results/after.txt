@@ -1,0 +1,13 @@
+NAME                             READY   STATUS    RESTARTS   AGE
+pod/flask-app-69f9cd8479-7nmsw   1/1     Running   0          10m
+pod/flask-app-69f9cd8479-l8cth   1/1     Running   0          14m
+pod/mongo-0                      1/1     Running   0          11m
+
+NAME                        READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/flask-app   2/2     2            2           14m
+
+NAME                                            REFERENCE              TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/flask-app   Deployment/flask-app   cpu: 1%/70%   2         5         2          14m
+
+NAME                              STATUS   VOLUME     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/mongo-pvc   Bound    mongo-pv   1Gi        RWO            manual         <unset>                 14m

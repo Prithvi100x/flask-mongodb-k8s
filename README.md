@@ -1,80 +1,23 @@
-# Flask and MongoDB on Kubernetes
+# Flask and MongoDB on Minikube
 
-A Flask API stores JSON documents in MongoDB on a single-node Minikube cluster. Kubernetes scales the API from **2 to 5 replicas** as traffic changes. A persistent volume keeps the data when the MongoDB pod is replaced.
+The API stores JSON documents in MongoDB. Flask starts with two pods. Kubernetes can add three more when CPU demand rises. MongoDB keeps its data on a separate volume.
 
-[Quick start](#quick-start) · [Architecture](#architecture) · [API](#api) · [Autoscaling results](#autoscaling-results) · [Test results](#test-results) · [Docker Hub](#docker-hub) · [Troubleshooting](#troubleshooting-and-shutdown)
+[Docker Hub](https://hub.docker.com/r/prithvi100x/flask-mongo-app/tags) · [Image build](https://github.com/Prithvi100x/flask-mongodb-k8s/actions/runs/51303688686) · [Minikube run](https://github.com/Prithvi100x/flask-mongodb-k8s/actions/runs/51306469095) · [Terminal screenshots](#autoscaling-results)
 
-## Quick start
+## Run the submitted image
 
-You need Git, a running Docker engine, kubectl, Python 3.9+, Bash and curl. The default cluster uses four CPUs and 3 GiB of memory. The first build requires internet access.
+Use Docker, [Minikube](https://minikube.sigs.k8s.io/docs/start/), kubectl, Python 3.9+ and Bash. The `flask-assignment` profile uses four CPUs and 3 GiB of RAM.
 
 ```bash
 git clone https://github.com/Prithvi100x/flask-mongodb-k8s.git
 cd flask-mongodb-k8s
-bash Run.command
-```
-
-The [launcher](Run.command) builds the image inside Minikube, deploys the API and database, runs the checks and packages the results. No registry account is needed. If Minikube is missing, the launcher downloads [v1.38.1](https://github.com/kubernetes/minikube/releases/tag/v1.38.1) into `.tools/` on macOS or Linux (ARM64 or x86-64) and checks the published SHA-256 digest.
-
-> **What the full run does**
-> Allow 15–25 minutes plus image downloads. The test writes a sample document, replaces the database pod in the dedicated `flask-assignment` profile and sends five minutes of traffic to the Flask service. Expect a brief database outage. The cluster stays running for inspection.
-
-On success, the launcher writes `Prithviraj-Flask-MongoDB-Submission.zip` and updates the files in [docs/results](docs/results/). For a deployment without the pod replacement or load test, use [deploy only](#deploy-only).
-
-## Architecture
-
-```mermaid
-flowchart TD
-    Client["Local client"] --> Service["flask-service · NodePort"]
-    Service --> Flask["Flask Deployment · 2–5 pods"]
-    Metrics["Metrics Server"] --> HPA["HPA · 70% CPU target"]
-    HPA -. scales .-> Flask
-    Flask --> DNS["mongo · headless Service"]
-    DNS --> Mongo["MongoDB StatefulSet · mongo-0"]
-    Mongo --> PVC["mongo-pvc · /data/db"]
-    PVC --> PV["mongo-pv · 1 GiB"]
-```
-
-The `flask-mongo` namespace contains both workloads. Flask is reachable from the laptop. MongoDB accepts connections through an internal Service and requires authentication.
-
-| Path | Contents |
-| --- | --- |
-| [app/](app/) | Flask routes, MongoDB access, dependencies, Dockerfile and route tests |
-| [k8s/](k8s/) | Namespace, Secret template, database initialization, storage, workloads, Services and autoscaler |
-| [k8s/test/](k8s/test/) | Fortio load generator |
-| [scripts/](scripts/) | Image publishing, deployment, live verification and packaging |
-| [tests/](tests/) | Offline configuration, document handling and reporting checks |
-| [docs/results/](docs/results/) | Recorded HTTP checks, cluster events, CPU samples and load measurements |
-
-## Deploy only
-
-Install [Minikube](https://minikube.sigs.k8s.io/docs/start/) if needed. The deployment script also looks in `.tools/` for an existing copy.
-
-```bash
-bash scripts/deploy.sh
+docker pull prithvi100x/flask-mongo-app:git-e7b3238
+IMAGE=prithvi100x/flask-mongo-app:git-e7b3238 bash scripts/deploy.sh
 kubectl --context flask-assignment -n flask-mongo get pods,svc,pvc,hpa
-kubectl --context flask-assignment get pv mongo-pv
-```
-
-The script performs these steps in order.
-
-1. Start the named single-node profile with the Docker driver, preserving the current kubectl context. Enable the metrics-server addon for the HPA.
-2. Build a uniquely tagged Flask image with `minikube -p flask-assignment image build`. The Dockerfile runs the Flask route tests before producing the runtime image. Supplying a registry image skips the local build.
-3. Apply the namespace. If the Secret is absent, render `k8s/01-secret.yaml.in` in memory with two random passwords and create it. Reuse that Secret on subsequent runs.
-4. Apply the initialization ConfigMap, PV, PVC, MongoDB Service and StatefulSet. Wait for MongoDB to become ready.
-5. Set the Flask image in a local copy of the Deployment using `kubectl set image --local`. Apply it, the NodePort Service and the HPA. Wait for the rollout.
-
-Use [deploy.sh](scripts/deploy.sh) to generate credentials and set the image tag. Applying the YAML directory alone skips those steps.
-
-## API
-
-Leave this command running in one terminal.
-
-```bash
 kubectl --context flask-assignment -n flask-mongo port-forward svc/flask-service 8080:5000
 ```
 
-Run these requests in another terminal.
+Keep the port forward running. In a second terminal, write one document and read it back.
 
 ```bash
 curl -i http://127.0.0.1:8080/
@@ -82,139 +25,87 @@ curl -i -H 'Content-Type: application/json' -d '{"sampleKey":"sampleValue"}' htt
 curl -i http://127.0.0.1:8080/data
 ```
 
-| Request | Expected response |
+| Request | Expected result |
 | --- | --- |
-| GET / | 200 and “Welcome to the Flask app! The current time is: ” followed by a UTC timestamp |
-| POST /data | 201 and `{"status":"Data inserted"}` for a JSON object |
-| GET /data | 200 and an array of stored documents with MongoDB's internal ID omitted |
-| POST /data with malformed JSON or an array | 400 and a validation error |
-| GET /healthz | 200 while Flask can serve requests |
-| GET /readyz | 200 on an authorized database read, 503 if the database is unavailable |
+| `GET /` | 200, a welcome message and the current UTC time |
+| `POST /data` | 201 and `{"status":"Data inserted"}` for a JSON object |
+| `GET /data` | 200, stored objects without MongoDB's internal `_id` |
+| `GET /healthz` | 200 when the Flask process responds |
+| `GET /readyz` | 200 after a successful authenticated read, 503 if MongoDB is unavailable |
 
-For direct NodePort access, use `minikube -p flask-assignment service flask-service -n flask-mongo --url`. With Docker Desktop on macOS, keep that process open while using its URL. The loopback port-forward above avoids relying on node IP routing.
+The API rejects malformed JSON and arrays with 400, duplicate keys with 409 and bodies over 1 MiB with 413. Use sample data only. This local API has no client authentication or pagination.
 
 ## Autoscaling results
 
-**Flask scaled from 2 to 5 ready pods, then returned to 2.** On 22 December 2026, 50 Fortio clients sent requests to `GET /` for five minutes on Minikube 1.38.1 with Kubernetes 1.35.1 (ARM64). Database reads and writes were tested separately.
+On 23 December 2026, Flask scaled from **2 to 5 ready pods and back to 2** on Minikube 1.38.1 with Kubernetes 1.35.1 (Linux AMD64). The HPA first requested three pods, then five. The [deployed image ID](docs/results/live.md) matches the [Docker Hub digest](docs/results/registry.txt).
 
-| Requests | HTTP 200 | Average throughput | p99 latency | Peak CPU |
-| ---: | ---: | ---: | ---: | ---: |
-| 2,764,593 | 100% | 9,214.7 req/s | 76.56 ms | 240% of request |
+Fortio sent **2,019,597 requests** to `GET /` in five minutes. All returned HTTP 200. Throughput averaged 6,730.6 requests/s and p99 latency was 79.11 ms. These figures apply to the welcome route on this runner. The database checks ran separately.
 
-### CPU and replica counts
+| Terminal capture (UTC) | Ready Flask pods | CPU as % of request | Target |
+| --- | ---: | ---: | ---: |
+| 10:16:13 · before traffic | 2 | 1% | 70% |
+| 10:19:04 · under load | 5 | 238% | 70% |
+| 10:28:15 · after recovery | 2 | 1% | 70% |
 
-![Autoscaling report showing CPU crossing the 70% target and peaking at 240%, with ready Flask replicas rising from two to five and returning to two.](docs/screenshots/autoscaling.png)
+The highest sampled CPU was **240%** at 10:19:10 UTC, six seconds after the middle screenshot. The test first observed traffic completion at 10:21:42 UTC and confirmed recovery **6 min 33 s** later. The delay includes metric collection, HPA stabilization and polling.
 
-The shaded interval marks traffic from 07:06:18 to 07:11:18 UTC. The blue line tracks the desired replica count. Green dots show how many pods were ready at each of the [48 recorded samples](docs/results/hpa.csv). The [Horizontal Pod Autoscaler](k8s/09-flask-hpa.yaml) targets 70% of each pod’s 200m CPU request, so 240% represents about 480m per pod.
+### Before load
 
-| Time (UTC) | Observation | CPU | Desired | Ready |
-| --- | --- | ---: | ---: | ---: |
-| 07:06:07 | Before traffic | 1% | 2 | 2 |
-| 07:07:08 | First scale-up observed | 156% | 4 | 2 |
-| 07:07:23 | All five pods ready | 156% | 5 | 5 |
-| 07:08:08 | First sample at peak CPU | 240% | 5 | 5 |
-| 07:13:12 | CPU back at baseline | 1% | 5 | 5 |
-| 07:18:01 | Scale-down complete | 1% | 2 | 2 |
+![Two ready Flask pods at 1% CPU in xterm](docs/screenshots/before.png)
 
-### Kubernetes scaling events
+### During load
 
-![Kubernetes report with three SuccessfulRescale events requesting four, five and two replicas, followed by two running Flask pods with zero restarts.](docs/screenshots/kubectl.png)
+![Five ready Flask pods and the running Fortio pod in xterm](docs/screenshots/during.png)
 
-This report shows `kubectl` output captured after the run. The [controller events](docs/results/hpa-events.txt) record each change to the desired count. The runner first detected load completion at 07:11:26 UTC and observed two ready pods again **6 min 35 s later**. That interval includes metric collection, scale-down stabilization and polling.
+### After load
 
-[Fortio output](docs/results/fortio.txt) · [Load generator timing](docs/results/load-events.txt) · [Live test report](docs/results/live.md)
+![Two remaining Flask pods and the HPA events requesting three, five, then two pods in xterm](docs/screenshots/after.png)
 
-## Test results
+The [capture script](.github/terminal.sh) runs `kubectl` in xterm on a GitHub-hosted Linux runner. Each screenshot shows that terminal on its own virtual display. The terminal text is also available for [before](docs/results/terminal-before.txt), [during](docs/results/terminal-during.txt) and [after](docs/results/terminal-after.txt) load. CPU samples from `kubectl top` and the HPA can differ because they refresh independently.
 
-| Check | Observed result |
-| --- | --- |
-| Automated tests | [22 offline checks](docs/results/offline.txt) and [6 Flask route tests](app/test_api.py) passed during the local run and image build. |
-| HTTP and validation | GET / returned 200. POST /data returned 400 for an array and 201 for a valid object. GET /data returned the inserted object. |
-| Authentication and DNS | An anonymous database read failed with MongoDB code 13. The name `mongo` resolved to the ready database pod's IP. |
-| Persistence | The same unique document was readable after the StatefulSet created a replacement pod with a different UID. |
+[CPU samples](docs/results/hpa.csv) · [HPA events](docs/results/hpa-events.txt) · [Fortio output](docs/results/fortio.txt) · [Load pod](docs/results/load-events.txt) · [Final state](docs/results/after.txt)
 
-The [initial resource snapshot](docs/results/resources.txt) shows unknown CPU while the metrics server gathered its first samples. The runner waited for a valid reading before generating traffic.
+## Reproduce the checks
 
-### Reproduce the tests
-
-Run the offline suite with Python and kubectl. It uses local manifest parsing, mock collections and synthetic inputs for the report parser. The [Dockerfile](app/Dockerfile) also runs six Flask test-client checks during the image build.
+The [25 offline tests](docs/results/offline.txt) check input handling, Kubernetes configuration and the load-test parser. The [eight route tests](docs/results/routes.txt) run during the image build. To check a running deployment, use the repository root in a second terminal.
 
 ```bash
 python3 -m unittest discover -s tests -v
+bash scripts/collect_results.sh
 ```
 
-For a running deployment, repeat the live checks and rebuild the archive.
+The [live test](scripts/verify.py) writes a unique document, checks DNS and verifies that MongoDB refuses an anonymous read. It then replaces `mongo-0` and retrieves the document through Flask after the pod UID changes. Expect a brief database outage. The PVC stays bound. [Read the database results](docs/results/live.md).
+
+Once both Flask pods are ready and CPU metrics are available, [Fortio](k8s/test/load.yaml) sends traffic to `GET /` for five minutes with 50 clients. This isolates Flask scaling from database performance. The test samples the deployment approximately every 15 seconds and waits up to 12 minutes for recovery. Local runs write to `runs/latest/` so they leave the committed measurements intact.
+
+To watch from another terminal, run `kubectl --context flask-assignment -n flask-mongo get hpa -w`. To preview the Deployment without applying it, run `bash scripts/deploy.sh --render prithvi100x/flask-mongo-app:git-e7b3238`. The HPA can show `<unknown>` while metrics-server collects its first samples.
+
+## Deployment choices
+
+- **Flask.** A [Deployment](k8s/07-flask-deployment.yaml) runs Gunicorn as a non-root user. No request state lives in a pod. Readiness checks MongoDB, while liveness checks only Flask so a database outage doesn't restart every API pod. A NodePort exposes Flask without an Ingress controller. Port forwarding also works on macOS with the Docker driver.
+- **MongoDB.** A [StatefulSet](k8s/06-mongo-statefulset.yaml) keeps the stable name `mongo-0`. Its [1 GiB claim](k8s/04-mongo-pvc.yaml) binds to a [hostPath volume](k8s/03-mongo-pv.yaml) mounted at `/data/db`. This survives pod replacement. Deleting the Minikube node can destroy the files. High availability would require a replica set with independent volumes.
+- **DNS and credentials.** In the `flask-mongo` namespace, CoreDNS resolves `mongo` to `mongo.flask-mongo.svc.cluster.local`. The [headless Service](k8s/05-mongo-service.yaml) returns the ready MongoDB pod IP. Flask connects on port 27017 with a user restricted to `readWrite` on `flask_db`. The database has no external Service. Other pods can still reach its port, so authentication matters.
+- **Resources.** Each Flask and MongoDB pod requests 200m CPU and 250M memory. The scheduler uses those requests for placement. Each container has a 500m CPU limit and a 500M memory limit. CPU can be throttled and excess memory can lead to termination. The [HPA](k8s/09-flask-hpa.yaml) targets 70% of the Flask CPU request, or 140m per pod on average. Utilization can exceed 100% because the request is below the limit.
+
+[deploy.sh](scripts/deploy.sh) starts the `flask-assignment` profile, enables metrics-server and applies the [manifests](k8s/). It generates random passwords from a [template](k8s/01-secret.yaml.in) only if the Secret is missing. Keep that Secret with the volume. The MongoDB initialization script creates the application user only on the first start with empty storage.
+
+## Build and push your own image
+
+The [Dockerfile](app/Dockerfile) runs [eight Flask tests](app/test_api.py) and copies the tested application files into the runtime image. The published [image index](docs/results/registry.txt) covers Linux AMD64 and ARM64. To publish a separate build, use a Docker Hub repository you control and a new tag.
 
 ```bash
-bash scripts/collect_results.sh && python3 scripts/package.py
-```
-
-1. The [verification script](scripts/verify.py) checks the welcome message and malformed input, inserts a unique document and verifies that GET returns it without MongoDB's internal ID.
-2. It resolves `mongo` from a Flask pod, checks that anonymous reads fail with code 13 and verifies the bound claim. It replaces `mongo-0`, checks the new pod UID and reads the original document.
-3. [Fortio](k8s/test/load.yaml) sends GET requests to `/` at unrestricted throughput for five minutes. Its 50 clients recycle connections so new pods can receive requests. The runner samples CPU and desired and ready replicas approximately every 15 seconds.
-4. The runner requires CPU above 70%, more than two ready replicas under load, zero failed calls and a return to two ready replicas within 12 minutes of load completion. Check [load generator events](docs/results/load-events.txt) and the final line of the [run report](docs/results/live.md) if a run stops early.
-
-The test replaces the current result files. The figures above describe the recorded run on the original local cluster.
-
-## Docker Hub
-
-Create a Docker Hub repository named `flask-mongo-app` that the cluster can pull. These commands publish only the application image. Replace the example username and pick a new tag for each build.
-
-```bash
-export HUB_USER=your_dockerhub_username
 docker login
-bash scripts/build_and_push.sh "$HUB_USER" 1.0.0
-IMAGE="$HUB_USER/flask-mongo-app:1.0.0" bash scripts/deploy.sh
+HUB_USER=your_dockerhub_username
+bash scripts/build_and_push.sh "$HUB_USER" v1
+IMAGE="$HUB_USER/flask-mongo-app:v1" bash scripts/deploy.sh
 ```
 
-The script uses Buildx to build and push Linux images for AMD64 and ARM64. For a single-platform local build, use `docker build -t flask-mongo-app:local ./app`. Publishing is optional. A private repository needs an image pull Secret.
+For a local build without pushing, run `unset IMAGE` and then `bash scripts/deploy.sh`. For the full local build, deployment, live tests and ZIP, run `bash Run.command` instead. The launcher can download a checksum-verified Minikube binary into `.tools/`. For Python development outside Docker, use a virtual environment to isolate the dependencies in `app/requirements.txt`.
 
-## Configuration and design
+## Issues encountered
 
-### DNS and authentication
+The [first Linux run](https://github.com/Prithvi100x/flask-mongodb-k8s/actions/runs/51304315172) reached five ready pods. A Fortio status line landed inside the JSON report when Kubernetes merged the output streams. The parser stopped before it could verify recovery. It now ignores that specific line during parsing and keeps the raw log unchanged.
 
-The Flask pods use the cluster DNS resolver and namespace search suffixes in `/etc/resolv.conf`. With the default cluster domain, the short name `mongo` resolves through CoreDNS as `mongo.flask-mongo.svc.cluster.local`. The headless Service selects the ready MongoDB pod and returns its address directly. The StatefulSet also gives the pod a stable DNS name, `mongo-0.mongo.flask-mongo.svc.cluster.local`. Pod IPs can change after replacement.
+The [earlier Mac run](https://github.com/Prithvi100x/flask-mongodb-k8s/tree/ff101cd4b93078a8cb03b5c3d4d57acd52fe1397/docs/results) used a locally built image. Its original configuration requested more RAM than Docker had available. The default is now 3 GiB. If startup fails, check `docker info` and `kubectl --context flask-assignment -n flask-mongo get events --sort-by=.metadata.creationTimestamp`.
 
-The official MongoDB image creates an administrator on first initialization. A ConfigMap mounts a JavaScript initialization file under `/docker-entrypoint-initdb.d` that creates a separate user with readWrite privileges on `flask_db`. Flask receives only the app credentials from Secret references. It URL-encodes them, connects to `mongo:27017`, authenticates against `flask_db` and uses the `data` collection. MongoDB has no NodePort or external load balancer. Other pods can still reach its port, so authentication matters.
-
-### Resource sizing and scaling
-
-| Workload | CPU request | CPU limit | Memory request | Memory limit |
-| --- | ---: | ---: | ---: | ---: |
-| Flask, per replica | 200m | 500m | 250M | 500M |
-| MongoDB | 200m | 500m | 250M | 500M |
-
-The scheduler accounts for requests when placing pods. A CPU request of 200m equals 0.2 core. The HPA targets 70% of that request, or 140m average per Flask pod. For example, two pods averaging 210m each use 105% of their requests. The basic calculation gives three replicas after rounding up (2 × 105 / 70). Metric availability, tolerance and stabilization affect the timing. The configured bounds are two and five.
-
-A CPU limit of 500m allows half a core before throttling. The memory values use decimal megabytes. Exceeding the memory limit can lead to an out-of-memory kill. The 0.25 GB WiredTiger cache leaves part of the MongoDB memory budget for other work. Monitor actual usage with `kubectl --context flask-assignment -n flask-mongo top pods`.
-
-### Design choices
-
-| Decision | Reason and trade-off |
-| --- | --- |
-| Stateless Deployment for Flask | Gunicorn serves requests across replaceable pods. Shared state stays in MongoDB. The image runs as UID 10001. |
-| One MongoDB StatefulSet replica | A stable identity and one volume suit the local exercise. High availability would require a replica set with separate storage for each member. |
-| Static PV and PVC | The 1 Gi claim binds to a reserved hostPath volume. MongoDB mounts it at /data/db. The Minikube node stores files at /data/flask-mongo. Retain protects the files after claim release. This is single-node storage. |
-| NodePort for Flask and headless DNS for MongoDB | Flask can be reached locally without an Ingress controller. MongoDB needs only an internal address. |
-| Separate liveness and readiness checks | A database outage removes Flask pods from service while leaving their processes alive to recover. |
-| Local image build by default | A reviewer can run the project without registry credentials. A multi-platform push remains available for distribution. |
-
-The application uses Flask 3 and PyMongo 4 with Python 3.11 and MongoDB 7. It keeps the assignment's API contract and adds validation, a 1 MiB request limit and bounded database operations. For local Python development, a virtual environment isolates dependencies from other projects and system Python. The image build handles dependency installation for Kubernetes.
-
-This is a local exercise. It has no TLS, API authentication, pagination, backups or NetworkPolicy. Kubernetes Secrets require appropriate access controls. Keep the API on a trusted local network and use sample data.
-
-## Troubleshooting and shutdown
-
-- **Docker unavailable.** Start Docker Desktop, finish setup, then check `docker info` from the same terminal. The image build requires access to the Docker registry and PyPI.
-- **Insufficient capacity.** The first launch stopped because the original 4 GiB request exceeded the 3,904 MiB Docker reported. The default is now 3 GiB. Use `CPUS=2 bash scripts/deploy.sh` if CPU availability is limited. You can increase the node memory with `MEMORY=4g` on a larger Docker host.
-- **Unknown CPU readings.** Check `kubectl --context flask-assignment -n kube-system get pods` for metrics-server. Allow several sampling intervals before expecting CPU values.
-- **Database initialization.** Check `kubectl --context flask-assignment -n flask-mongo logs mongo-0`. Initialization scripts run only on an empty database directory. Preserve the original Secret when reusing the volume.
-- **Failed rollout.** Inspect `kubectl --context flask-assignment -n flask-mongo get events --sort-by=.metadata.creationTimestamp` and check image pulls, scheduling and readiness failures.
-
-To stop the cluster while retaining the database, run the following from the repository root.
-
-```bash
-PATH="$PWD/.tools:$PATH" minikube -p flask-assignment stop
-```
-
-Deleting the Minikube profile also removes the node-local database files.
+Stop the cluster without deleting its data using `PATH="$PWD/.tools:$PATH" minikube -p flask-assignment stop`.
