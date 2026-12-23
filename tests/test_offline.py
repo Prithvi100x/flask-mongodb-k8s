@@ -161,6 +161,15 @@ class Measurement(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 verify.sample()
 
+    def test_scale_down_waits_for_termination(self):
+        status = {"status": {"currentReplicas": 2, "desiredReplicas": 2}}
+        pods = [{"metadata": {}}, {"metadata": {}}]
+        terminating = {"metadata": {"deletionTimestamp": "2026-12-22T07:18:01Z"}}
+        with patch.object(verify, "get", return_value=status), patch.object(verify, "kubectl") as command:
+            command.return_value = json.dumps({"items": pods + [terminating]})
+            self.assertFalse(verify.settled())
+            command.return_value = json.dumps({"items": pods})
+            self.assertTrue(verify.settled())
 
     def simulate_load(self, peak, errors):
         self.fixture["RetCodes"] = {"200": 900 - errors, "503": errors}
@@ -173,6 +182,7 @@ class Measurement(unittest.TestCase):
         phases = [{"status": {"phase": p}} for p in ("Running", "Succeeded", "Succeeded")]
         readings = [(4, 2, 2), (115, peak, peak), (80, peak, peak), (5, 2, 2)]
         with tempfile.TemporaryDirectory() as temp, patch.object(verify, "OUT", Path(temp)), \
+                patch.object(verify, "settled", return_value=True), \
                 patch.object(verify, "get", side_effect=phases), \
                 patch.object(verify, "sample", side_effect=readings), \
                 patch.object(verify, "kubectl", side_effect=fake_command) as command, \
@@ -183,15 +193,19 @@ class Measurement(unittest.TestCase):
                 command.assert_called_with("delete", "pod/test-load", "--ignore-not-found", "--wait=false")
 
     def test_simulated_scale_cycle(self):
-        self.simulate_load(4, 0)
+        self.simulate_load(5, 0)
 
     def test_simulated_no_scale_out(self):
         with self.assertRaisesRegex(RuntimeError, "scale-out"):
             self.simulate_load(2, 0)
 
+    def test_partial_scale_out_is_reported(self):
+        with self.assertRaisesRegex(RuntimeError, "five ready"):
+            self.simulate_load(4, 0)
+
     def test_simulated_traffic_errors(self):
         with self.assertRaisesRegex(RuntimeError, "failed calls"):
-            self.simulate_load(4, 1)
+            self.simulate_load(5, 1)
 
 
 if __name__ == "__main__":

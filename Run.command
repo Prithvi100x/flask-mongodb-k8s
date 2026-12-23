@@ -32,8 +32,8 @@ binary.chmod(0o755)
 binary.replace(".tools/minikube")
 PY
 fi
-python3 -m unittest discover -s tests -v
-mkdir -p docs/results
-bash scripts/deploy.sh 2>&1 | tee docs/results/deploy.log
-bash scripts/collect_results.sh 2>&1 | tee docs/results/verify.log
-python3 scripts/package.py
+mkdir -p runs/latest
+python3 -m unittest discover -s tests -v 2>&1 | tee runs/latest/offline.txt
+bash scripts/deploy.sh 2>&1 | tee runs/latest/deploy.log
+bash scripts/collect_results.sh 2>&1 | tee runs/latest/verify.log
+python3 scripts/package.py --include-run

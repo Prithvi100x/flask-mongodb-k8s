@@ -1,7 +1,7 @@
 """Live checks for the dedicated, single-node Minikube assignment profile."""
 import json
 import re
-import subprocess as sp
+import subprocess
 import time
 import uuid
 from contextlib import contextmanager
@@ -11,7 +11,7 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 K = ["kubectl", "--context", "flask-assignment", "-n", "flask-mongo"]
-OUT = Path("docs/results")
+OUT = Path("runs/latest")
 REPORT = OUT / "live.md"
 
 
@@ -21,7 +21,7 @@ def check(condition, message):
 
 
 def kubectl(*args):
-    p = sp.run(K + list(args), capture_output=True, text=True, timeout=150)
+    p = subprocess.run(K + list(args), capture_output=True, text=True, timeout=150)
     check(p.returncode == 0, p.stderr.strip() or "kubectl failed")
     return p.stdout.strip()
 
@@ -52,8 +52,8 @@ def forward():
     # Use a dynamically allocated loopback port so an unrelated app cannot answer.
     log = OUT / "forward.txt"
     with log.open("w") as stream:
-        p = sp.Popen(K + ["port-forward", "--address=127.0.0.1", "svc/flask-service", ":5000"],
-                     stdout=stream, stderr=sp.STDOUT)
+        p = subprocess.Popen(K + ["port-forward", "--address=127.0.0.1", "svc/flask-service", ":5000"],
+                             stdout=stream, stderr=subprocess.STDOUT)
         try:
             def bound():
                 check(p.poll() is None, "Port forwarding failed. See forward.txt")
@@ -136,13 +136,22 @@ def parse_fortio(log):
             result, _ = json.JSONDecoder().raw_decode(log[match.start():])
         except ValueError:
             continue
-        if "ActualQPS" in result and "RetCodes" in result:
+        if isinstance(result, dict) and "ActualQPS" in result and "RetCodes" in result:
             histogram = result["DurationHistogram"]
             p99 = next(p["Value"] for p in histogram["Percentiles"] if p["Percentile"] == 99)
             total = sum(result["RetCodes"].values())
             check(total > 0 and result["ActualDuration"] >= 295e9, "Incomplete load test")
             return total, total - result["RetCodes"].get("200", 0), result["ActualQPS"], p99 * 1000
     raise RuntimeError("Missing Fortio JSON report. See fortio.txt")
+
+
+def settled():
+    # Ready replicas can drop before terminating pods disappear or HPA catches up.
+    hpa = get("hpa/flask-app")["status"]
+    if hpa.get("currentReplicas") != 2 or hpa.get("desiredReplicas") != 2:
+        return False
+    pods = json.loads(kubectl("get", "pods", "-l", "app=flask-app", "-o", "json"))["items"]
+    return len(pods) == 2 and all("deletionTimestamp" not in p["metadata"] for p in pods)
 
 
 def sample():
@@ -159,17 +168,20 @@ def sample():
 
 def load_test():
     print("Waiting for CPU metrics and two ready replicas...")
+
     def baseline():
         cpu, desired, ready = sample()
         return (cpu, desired, ready) if cpu is not None and desired == ready == 2 else None
 
     initial = wait_for(baseline, 480, "No two-pod baseline with CPU data. Check metrics-server.")
     record(f"Before load, two pods were ready and CPU utilization averaged {initial[0]}% of requests.")
-    load = kubectl("create", "-f", "k8s/test/load.yaml", "-o", "name")
     peak_ready = peak_cpu = 0
+    timeline = OUT / "hpa.csv"
+    stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    timeline.write_text("utc,load_phase,cpu_percent,desired,ready\n"
+                        f"{stamp},Baseline,{initial[0]},2,2\n")
+    load = kubectl("create", "-f", "k8s/test/load.yaml", "-o", "name")
     try:
-        timeline = OUT / "hpa.csv"
-        timeline.write_text("utc,load_phase,cpu_percent,desired,ready\n")
         start = time.monotonic()
         stopped = None
         while True:
@@ -195,8 +207,8 @@ def load_test():
                     record(f"Five minutes, 50 clients. {total} calls, {qps:.1f} requests/s, "
                            f"p99 {p99:.2f} ms, {errors} non-200 responses or transport errors.")
                     record(f"Peak CPU {peak_cpu}% of requests. Peak ready Flask replicas {peak_ready}.")
-                    check(peak_ready > 2 and peak_cpu > 70, "CPU-driven scale-out was not observed")
-                if desired == ready == 2 and cpu is not None:
+                    check(peak_ready == 5 and peak_cpu > 70, "Full scale-out to five ready pods was not observed")
+                if desired == ready == 2 and cpu is not None and settled():
                     record(f"Two replicas ready again {round(now - stopped)} s after observing load completion.")
                     check(errors == 0, "Load test included failed calls. Review fortio.txt.")
                     return
@@ -216,13 +228,21 @@ def load_test():
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     REPORT.write_text("# Live Minikube results\n\nStarted " + datetime.now(timezone.utc).isoformat() + "\n\n")
-    for filename in ("hpa.csv", "hpa-events.txt", "load-events.txt", "fortio.txt", "forward.txt"):
+    for filename in ("after.txt", "hpa.csv", "hpa-events.txt", "load-events.txt", "fortio.txt", "forward.txt"):
         (OUT / filename).unlink(missing_ok=True)
     try:
         resources = kubectl("get", "pods,svc,pvc,deploy,sts,hpa", "-o", "wide")
         (OUT / "resources.txt").write_text(resources + "\n" + kubectl("get", "pv/mongo-pv"))
+        image = get("deployment/flask-app")["spec"]["template"]["spec"]["containers"][0]["image"]
+        record(f"Flask image: `{image}`.")
+        pods = json.loads(kubectl("get", "pods", "-l", "app=flask-app", "-o", "json"))["items"]
+        images = {c["imageID"] for pod in pods for c in pod["status"].get("containerStatuses", [])
+                  if c["name"] == "flask-app" and c.get("ready")}
+        check(len(images) == 1, "Expected the same image on all ready Flask pods")
+        record(f"Running image ID: `{images.pop()}`.")
         database_tests()
         load_test()
+        (OUT / "after.txt").write_text(kubectl("get", "pods,deploy,hpa,pvc") + "\n")
     except Exception as error:
         record(f"Stopped before all checks passed. {error}")
         raise

@@ -10,3 +10,4 @@ docs/results/forward.txt
 .env.*
 !.env.example
 k8s/01-secret.yaml
+/runs/

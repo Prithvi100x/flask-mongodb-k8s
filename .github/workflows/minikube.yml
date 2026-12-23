@@ -1,0 +1,44 @@
+name: Minikube load test
+on: workflow_dispatch
+permissions:
+  contents: read
+
+jobs:
+  minikube:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      IMAGE: prithvi100x/flask-mongo-app:git-e7b3238
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Minikube and the terminal capture tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends xterm xvfb xauth openbox imagemagick fonts-dejavu-core
+          curl -fLsS --retry 3 -o minikube https://github.com/kubernetes/minikube/releases/download/v1.38.1/minikube-linux-amd64
+          echo '099477eaf248bcb5bcea8ce78a2898e93ac01461c35189da1848c3de82ecd22e  minikube' | sha256sum -c -
+          sudo install -m 755 minikube /usr/local/bin/minikube
+          minikube version
+      - name: Test configuration and pull the public Docker Hub image
+        run: |
+          python3 -m unittest discover -s tests -v
+          docker pull "$IMAGE"
+          docker image inspect --format '{{.Id}} {{.RepoDigests}}' "$IMAGE"
+      - name: Deploy Flask and MongoDB
+        run: |
+          bash scripts/deploy.sh
+          kubectl --context flask-assignment version
+      - name: Test storage, authentication and scaling in a fresh cluster
+        run: xvfb-run -a -s "-screen 0 1360x720x24" bash .github/live.sh
+      - if: failure()
+        run: |
+          kubectl --context flask-assignment -n flask-mongo get pods,deploy,svc,hpa,pvc
+          kubectl --context flask-assignment -n flask-mongo get events --sort-by=.metadata.creationTimestamp | tail -35
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minikube-results
+          path: runs/latest/
+          if-no-files-found: warn

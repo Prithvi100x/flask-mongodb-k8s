@@ -1,0 +1,13 @@
+test_duplicate (test_api.Routes.test_duplicate) ... ok
+test_get (test_api.Routes.test_get) ... ok
+test_home (test_api.Routes.test_home) ... ok
+test_invalid (test_api.Routes.test_invalid) ... ok
+test_invalid_numbers (test_api.Routes.test_invalid_numbers) ... ok
+test_outage (test_api.Routes.test_outage) ... ok
+test_oversize_body (test_api.Routes.test_oversize_body) ... ok
+test_post (test_api.Routes.test_post) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.013s
+
+OK
